@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "name": "Matt Kikuchi",
+    "headline": "Senior Full-Stack Engineer",
+    "location": "Toronto, Ontario, Canada",
+    "summary": "Full-stack engineer experienced in leading product development across fintech, insurance, travel, banking, and payments.",
+    "public": true
+  },
+  "contact": {
+    "email": "mkiku36@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/mattkikuchi/",
+    "github": "https://github.com/k1kuma",
+    "instagram": "kiku.mata",
+    "public": true
+  },
+  "education": [
+    {
+      "institution": "University of Western Ontario",
+      "credential": "Bachelor of Science in Computer Science",
+      "graduated": 2013,
+      "location": "London, Ontario, Canada",
+      "public": true
+    }
+  ],
+  "experience": [
+    {
+      "company": "TrackInsight",
+      "role": "Senior Full-Stack Engineer",
+      "start": "2022-08",
+      "end": null,
+      "location": "Remote",
+      "technologies": ["React", "TypeScript", "SCSS", "Node.js", "AWS", "Terraform", "Claude", "GitHub Copilot"],
+      "highlights": [
+        "Pioneered adoption of AI coding assistants across the engineering team.",
+        "Led or co-led a fund comparison tool that attracted more than 2,000 new users per week.",
+        "Built portfolio management functionality used to migrate 50,000 users from a legacy application.",
+        "Co-led the transition of core consumer features into a B2B SaaS platform.",
+        "Expanded component-library unit test coverage from 0% to 60%.",
+        "Helped reduce production deployment time from 50 minutes to 20 minutes."
+      ],
+      "public": true
+    },
+    {
+      "company": "Definity Financial",
+      "role": "Senior Full-Stack Engineer",
+      "start": "2021-06",
+      "end": "2022-08",
+      "technologies": ["AngularJS", "Next.js", "SCSS", "VWO", "Ruby on Rails", "Node.js"],
+      "highlights": [
+        "Enhanced the customer insurance quote flow and its backend discount capabilities.",
+        "Contributed to a modernization of the flagship application.",
+        "Implemented A/B tests used to improve insurance quote conversion rates."
+      ],
+      "public": true
+    },
+    {
+      "company": "TripStack",
+      "role": "Senior Back-end Engineer",
+      "start": "2020-10",
+      "end": "2021-06",
+      "technologies": ["C#", "JavaScript", "CSS"],
+      "highlights": [
+        "Led the design of a scalable airline web-scraping application with an approximately 80% success rate.",
+        "Improved internal scraping tools and helped establish unit-testing standards."
+      ],
+      "public": true
+    },
+    {
+      "company": "Diebold Nixdorf",
+      "role": "Software Engineer",
+      "start": "2016-08",
+      "end": "2020-10",
+      "technologies": ["AngularJS", "SCSS", "Node.js", "JavaScript", "C++", "C#"],
+      "highlights": [
+        "Helped reduce average ATM transaction time from 60 seconds to 30-45 seconds.",
+        "Implemented ATM transactions and mobile and NFC authentication integrations.",
+        "Enhanced middleware used by financial institutions to manage ATM fleets."
+      ],
+      "public": true
+    },
+    {
+      "company": "Phoenix Interactive",
+      "role": "Software Engineer",
+      "start": "2013-05",
+      "end": "2016-07",
+      "technologies": ["C++", "HTML"],
+      "highlights": [
+        "Developed payment applications for financial institutions including TD, BMO, Bank of America, Santander, and WestPAC.",
+        "Supported on-site implementations involving card readers and account management."
+      ],
+      "public": true
+    },
+    {
+      "company": "BGL Group",
+      "role": "Intern Software Engineer",
+      "start": "2011-06",
+      "end": "2013-04",
+      "technologies": ["C++", "VBScript", "XML"],
+      "highlights": [
+        "Worked on client integrations and bug fixes for marketing campaign software.",
+        "Automated log consolidation and developer environment configuration."
+      ],
+      "public": true
+    }
+  ],
+  "skills": {
+    "languages": ["JavaScript", "TypeScript", "C#", "C++", "Ruby", "Python", "VBScript", "XML", "HTML", "CSS", "SCSS"],
+    "frontend": ["React", "Next.js", "AngularJS", "Responsive design"],
+    "backend": ["Node.js", "Ruby on Rails", "API design"],
+    "cloudAndTools": ["AWS", "Terraform", "Infrastructure as Code", "Claude", "GitHub Copilot", "Git"],
+    "domains": ["FinTech", "ETF analytics", "Insurance technology", "Banking", "Payments", "Travel", "Web scraping"],
+    "leadership": ["Technical leadership", "Mentoring", "Code review", "Project estimation", "Agile delivery"],
+    "public": true
+  },
+  "interests": [
+    { "name": "Golf", "source": "curated-profile", "confidence": "confirmed", "public": true },
+    { "name": "Baseball statistics and analytics", "source": "curated-profile", "confidence": "confirmed", "public": true },
+    { "name": "Gaming", "source": "curated-profile", "confidence": "confirmed", "public": true }
+  ],
+  "stories": [
+    {
+      "title": "Path into software engineering",
+      "summary": "Gaming first sparked Matt's interest in programming, while baseball statistics showed him how software could turn information into insight.",
+      "source": "curated-profile",
+      "public": true
+    },
+    {
+      "title": "Professional philosophy",
+      "summary": "Matt focuses on measurable product outcomes, thoughtful user experiences, collaborative problem-solving, mentoring, code quality, and early adoption of useful engineering tools.",
+      "source": "curated-profile",
+      "public": true
+    }
+  ],
+  "review": {
+    "status": "approved",
+    "reviewedAt": "2026-09-20",
+    "notes": "Only approved public facts belong in this file. Raw exports and candidate inferences must remain outside the repository."
+  }
+}

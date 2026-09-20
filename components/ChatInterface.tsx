@@ -15,7 +15,12 @@ interface Message {
   role: 'user' | 'assistant'
   content: string
   error?: boolean
-  errorType?: 'rate-limit' | 'timeout' | 'network' | 'validation'
+  errorType?: 'rate-limit' | 'timeout' | 'network' | 'validation' | 'service'
+}
+
+const INITIAL_MESSAGE: Message = {
+  role: 'assistant',
+  content: "Hi! I'm an AI assistant that can answer questions about Matt Kikuchi. Ask me about his experience, projects, skills, or anything else.",
 }
 
 // Component to render message content with markdown support
@@ -74,7 +79,7 @@ function MessageContent({ content }: { content: string }) {
         ),
         // Custom paragraph styling
         p: ({ node, ...props }) => (
-          <div {...props} className="my-1" />
+          <p {...props} className="my-1" />
         ),
         // Custom blockquote styling
         blockquote: ({ node, ...props }) => (
@@ -103,26 +108,8 @@ function MessageContent({ content }: { content: string }) {
 }
 
 export default function ChatInterface() {
-  const initialMessage: Message = {
-    role: 'assistant',
-    content: "Hi! I'm an AI assistant that can answer questions about Matt Kikuchi. Ask me about his experience, projects, skills, or anything else.",
-  }
-
-  // Load messages from localStorage or use initial message
-  const [messages, setMessages] = useState<Message[]>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved)
-          return Array.isArray(parsed) && parsed.length > 0 ? parsed : [initialMessage]
-        } catch {
-          return [initialMessage]
-        }
-      }
-    }
-    return [initialMessage]
-  })
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE])
+  const [hasLoadedMessages, setHasLoadedMessages] = useState(false)
 
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -130,6 +117,21 @@ export default function ChatInterface() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const abortControllerRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setMessages(parsed)
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY)
+      }
+    }
+    setHasLoadedMessages(true)
+  }, [])
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -141,10 +143,10 @@ export default function ChatInterface() {
 
   // Save messages to localStorage whenever they change
   useEffect(() => {
-    if (typeof window !== 'undefined' && messages.length > 0) {
+    if (hasLoadedMessages && messages.length > 0) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
     }
-  }, [messages])
+  }, [hasLoadedMessages, messages])
 
   const suggestedQuestions = [
     "What's Matt's current role?",
@@ -154,10 +156,8 @@ export default function ChatInterface() {
   ]
 
   const clearConversation = () => {
-    setMessages([initialMessage])
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(STORAGE_KEY)
-    }
+    setMessages([INITIAL_MESSAGE])
+    localStorage.removeItem(STORAGE_KEY)
     setInput('')
     setValidationError('')
   }
@@ -170,6 +170,8 @@ export default function ChatInterface() {
         return "Request timed out. Please check your connection and try again."
       case 'validation':
         return "Message is too long. Please keep it under 1000 characters."
+      case 'service':
+        return "Chat is temporarily unavailable because its AI service is not configured correctly."
       case 'network':
       default:
         return "Sorry, I encountered an error. Please try again."
@@ -224,6 +226,19 @@ export default function ChatInterface() {
             content: getErrorMessage('rate-limit'),
             error: true,
             errorType: 'rate-limit',
+          },
+        ])
+        return
+      }
+
+      if (response.status === 503) {
+        setMessages([
+          ...currentMessages,
+          {
+            role: 'assistant',
+            content: getErrorMessage('service'),
+            error: true,
+            errorType: 'service',
           },
         ])
         return

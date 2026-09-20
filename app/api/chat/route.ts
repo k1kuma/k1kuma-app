@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import Groq from 'groq-sdk'
-import { knowledgeBase } from './knowledge'
+import OpenAI from 'openai'
+import { knowledgeBase } from './profile-knowledge'
 
 // Configuration
 const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
@@ -148,7 +148,7 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!process.env.GROQ_API_KEY) {
+    if (!process.env.TOGETHER_API_KEY) {
       return NextResponse.json(
         { 
           message: "Chat is currently unavailable. Please reach out to Matt directly via GitHub or LinkedIn." 
@@ -160,14 +160,14 @@ export async function POST(req: Request) {
     // Limit conversation history sent to API (keeps costs down and context focused)
     const recentMessages = messages.slice(-MAX_HISTORY_SENT)
 
-    // Initialize Groq client at runtime
-    const groq = new Groq({
-      apiKey: process.env.GROQ_API_KEY
+    // Together provides an OpenAI-compatible API.
+    const together = new OpenAI({
+      apiKey: process.env.TOGETHER_API_KEY,
+      baseURL: 'https://api.together.xyz/v1',
     })
 
-    // Call Groq API
-    const completion = await groq.chat.completions.create({
-      model: 'llama-3.1-8b-instant', // Fastest model
+    const completion = await together.chat.completions.create({
+      model: process.env.TOGETHER_MODEL || 'MiniMaxAI/MiniMax-M3',
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         ...recentMessages.map(msg => ({
@@ -184,6 +184,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: assistantMessage })
   } catch (error) {
     console.error('Chat API Error:', error)
+
+    if (error instanceof OpenAI.AuthenticationError) {
+      return NextResponse.json(
+        { message: "Chat is temporarily unavailable because its AI service is not configured correctly." },
+        { status: 503 }
+      )
+    }
+
     return NextResponse.json(
       { 
         message: "I'm having trouble responding right now. Please try again or reach out to Matt directly." 

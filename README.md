@@ -16,7 +16,7 @@ A modern personal brand website featuring an AI-powered chat interface that answ
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS with custom terminal theme
 - **Animation**: Framer Motion
-- **AI**: OpenAI GPT-4o-mini (via API)
+- **AI**: Together AI (via its OpenAI-compatible API)
 - **Font**: JetBrains Mono (Google Fonts)
 - **Deployment**: Vercel (recommended)
 
@@ -36,13 +36,13 @@ Create a `.env.local` file in the root directory:
 cp .env.local.example .env.local
 ```
 
-Then add your OpenAI API key:
+Then add your Together AI API key:
 
 ```
-OPENAI_API_KEY=your_openai_api_key_here
+TOGETHER_API_KEY=your_together_api_key_here
 ```
 
-Get your API key from: [OpenAI API Keys](https://platform.openai.com/api-keys)
+Get your API key from: [Together AI API Keys](https://api.together.ai/settings/api-keys)
 
 ### 3. Customize Your Content
 
@@ -82,7 +82,7 @@ npm install -g vercel
 vercel
 ```
 
-Don't forget to add your `OPENAI_API_KEY` environment variable in the Vercel dashboard.
+Don't forget to add your `TOGETHER_API_KEY` environment variable in the Vercel dashboard.
 
 ## 💰 Cost Estimates
 
@@ -156,7 +156,7 @@ The chat API includes multiple safeguards:
 - [ ] Update About page content ([app/about/page.tsx](app/about/page.tsx))
 - [ ] Add real projects to Portfolio ([app/portfolio/page.tsx](app/portfolio/page.tsx))
 - [ ] Add your actual social media links
-- [ ] Get OpenAI API key
+- [ ] Get Together AI API key
 - [ ] Deploy to production
 - [ ] (Optional) Add analytics
 - [ ] (Optional) Add blog section
