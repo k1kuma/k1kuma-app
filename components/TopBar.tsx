@@ -1,8 +1,9 @@
 'use client'
 
-import Link from 'next/link'
+import { Link, usePathname } from '@/i18n/navigation'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import LanguageSwitcher from './LanguageSwitcher'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 
 interface NavItem {
@@ -12,23 +13,24 @@ interface NavItem {
 
 export default function TopBar() {
   const pathname = usePathname()
+  const t = useTranslations('navigation')
 
   const navItems: NavItem[] = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Portfolio', path: '/portfolio' },
+    { name: t('home'), path: '/' },
+    { name: t('about'), path: '/about' },
+    { name: t('portfolio'), path: '/portfolio' },
   ]
 
   return (
     <nav className="sticky top-0 z-50 backdrop-blur-md bg-terminal-bg/90 border-b border-terminal-green/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex flex-wrap items-center justify-between min-h-16 py-2 gap-2">
           {/* Logo/Name */}
           <Link href="/" className="flex items-center space-x-3 group">
             <div className="relative w-8 h-8 flex-shrink-0">
               <Image 
                 src="/logo.png" 
-                alt="k1kuma logo" 
+                alt={t('logo')}
                 fill
                 sizes="32px"
                 className="object-contain"
@@ -42,7 +44,7 @@ export default function TopBar() {
           </Link>
 
           {/* Navigation Links */}
-          <div className="flex items-center space-x-1 md:space-x-2">
+          <div className="order-last w-full sm:order-none sm:w-auto flex flex-wrap items-center gap-1 md:gap-2">
             {navItems.map((item) => {
               const isActive = pathname === item.path
               return (
@@ -60,6 +62,7 @@ export default function TopBar() {
               )
             })}
           </div>
+          <LanguageSwitcher />
 
           {/* Social Links */}
           <div className="hidden md:flex items-center space-x-4">

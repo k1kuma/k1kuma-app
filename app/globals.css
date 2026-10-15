@@ -11,6 +11,18 @@
     @apply overflow-x-hidden;
   }
 
+  html:lang(ja) body {
+    font-family: var(--font-jetbrains-mono), "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  }
+
+  html:lang(zh-Hans) body {
+    font-family: var(--font-jetbrains-mono), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  html:lang(zh-Hant) body {
+    font-family: var(--font-jetbrains-mono), "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", sans-serif;
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     @apply w-2 h-2;

@@ -1,18 +1,20 @@
 # Personal Brand Site - AI Chat Edition
 
-A modern personal brand website featuring an AI-powered chat interface that answers questions about your professional experience, built with Next.js 14 and a terminal-inspired aesthetic.
+A modern personal brand website featuring an AI-powered chat interface that answers questions about your professional experience, built with Next.js 16 and a terminal-inspired aesthetic.
 
 ## 🚀 Features
 
 - **AI Chat Interface**: Visitors can ask questions about your experience, projects, and skills
 - **Terminal Aesthetic**: Clean, developer-focused design with monospace fonts and terminal styling
 - **Restricted AI**: LLM is limited to only answering questions about you (no off-topic responses)
-- **Modern Stack**: Next.js 14, Tailwind CSS, Framer Motion
+- **Modern Stack**: Next.js 16, Tailwind CSS, Framer Motion
+- **Seven Languages**: English, French (France), Spanish (Spain), Portuguese (Brazil), Japanese, Simplified Chinese, and Traditional Chinese (Hong Kong conventions)
 - **Fully Responsive**: Works perfectly on mobile and desktop
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
+- **Localization**: next-intl, locale-prefixed routes, ICU message catalogs
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS with custom terminal theme
 - **Animation**: Framer Motion
@@ -47,7 +49,7 @@ Get your API key from: [Together AI API Keys](https://api.together.ai/settings/a
 ### 3. Customize Your Content
 
 #### Update Knowledge Base
-Edit `/app/api/chat/knowledge.ts` to include your information:
+Edit `content/profile.json` to include your approved public information. The chat knowledge base is generated from this file:
 - Work experience
 - Technical skills
 - Projects
@@ -55,15 +57,15 @@ Edit `/app/api/chat/knowledge.ts` to include your information:
 - Personal story
 
 #### Update About Page
-Edit `/app/about/page.tsx` to match your narrative and experience.
+Edit the `about` messages in `messages/en.json` to match your narrative and experience, then update all six translated catalogs. The timeline's company names and dates come from `content/profile.json`.
 
 #### Update Portfolio
-Edit `/app/portfolio/page.tsx` to showcase your projects.
+Edit `content/projects.ts` for project IDs, links, technologies, and status codes, and the `portfolio.projects` messages in each catalog for translated copy.
 
 #### Update Social Links
 Update GitHub/LinkedIn URLs in:
 - `/components/TopBar.tsx`
-- `/app/about/page.tsx`
+- `content/profile.json` (About page contact links)
 
 ### 4. Run Development Server
 
@@ -83,6 +85,46 @@ vercel
 ```
 
 Don't forget to add your `TOGETHER_API_KEY` environment variable in the Vercel dashboard.
+
+Set `NEXT_PUBLIC_SITE_URL` to your public production origin (for example, `https://your-domain.example`) for canonical and alternate-language URLs. If omitted, the Vercel production domain is used when available; local development falls back to `http://localhost:3000`.
+
+## Localization
+
+| Locale | Audience |
+|---|---|
+| `en` | English |
+| `fr-FR` | French (France) |
+| `es-ES` | Spanish (Spain) |
+| `pt-BR` | Portuguese (Brazil) |
+| `ja` | Japanese |
+| `zh-Hans` | Simplified Chinese |
+| `zh-Hant` | Traditional Chinese, Hong Kong vocabulary and conventions |
+
+Pages use URLs such as `/fr-FR/about` and `/zh-Hant/portfolio`. The root URL selects a language from the saved `NEXT_LOCALE` preference, then browser preferences, then English. Explicit locale URLs take precedence. Existing `/about` and `/portfolio` URLs permanently redirect to English. The language picker preserves the page, query parameters, and fragment.
+
+Translate complete messages in `messages/*.json`, preserving keys, ICU placeholders, rich-text tags, names, technologies, links, and factual claims. English is the source catalog. These translations are machine-authored drafts and should receive native-speaker review before a public launch, especially the regional terminology.
+
+All seven locales are left-to-right. Japanese and Chinese use system CJK font fallbacks, avoiding large font downloads. Check font availability and line wrapping on your target devices.
+
+The chat greeting, controls, suggestions, accessibility labels, and errors follow the interface language. Chat requests include a validated `locale`; the model is instructed to reply in that language and regional/script variant unless the visitor explicitly requests another. The model uses one canonical profile, not seven factual copies.
+
+Actual conversation turns remain in their original languages when switching languages. The shared `chat-messages` localStorage record has a versioned format; legacy greetings and errors migrate to locale-independent markers. Greetings and application errors are excluded from model history.
+
+The API returns `{message}` on success and `{code}` on failure. Clients should translate stable error codes rather than display English server prose.
+
+### Validation
+
+```bash
+npm run test:i18n
+npm run type-check
+npm run build
+```
+
+Catalog checks also run automatically before builds. They cover key completeness, ICU rendering, placeholders, rich-text tags, numerical claims, locale validation, and saved-history migration. The tests use the existing TypeScript compiler and Node's test runner, including on Node 20.
+
+For runtime checks, start the production build with `npm run start -- --port 3107` in another terminal, then run `npm run test:runtime`. Override `TEST_ORIGIN` for another port, and set `NEXT_PUBLIC_SITE_URL` to the origin used at build time if it is not the local default. These checks exercise every locale/page, metadata, redirects, language negotiation, and API validation without making paid AI requests.
+
+Before publishing, also review all three pages in each language on mobile and desktop, and evaluate real model answers for factual accuracy, regional wording, Chinese script, unknown-information responses, and off-topic redirects. Catalog tests cannot certify translation quality or live model behavior.
 
 ## 💰 Cost Estimates
 
@@ -111,7 +153,7 @@ colors: {
 ```
 
 ### Change Font
-Replace JetBrains Mono in `/app/layout.tsx`:
+Replace JetBrains Mono in `app/[locale]/layout.tsx` and adjust the locale-specific fallbacks in `app/globals.css`:
 
 ```js
 import { Fira_Code } from 'next/font/google'
@@ -119,7 +161,7 @@ const firaCode = Fira_Code({ subsets: ['latin'] })
 ```
 
 ### Add Blog Section
-Create `/app/blog/page.tsx` and add the route to TopBar navigation.
+Create `app/[locale]/blog/page.tsx` and add the route to TopBar navigation and the translation catalogs.
 
 ## 🔒 AI Safety Features
 
@@ -133,28 +175,33 @@ The chat API includes multiple safeguards:
 
 ```
 ├── app/
-│   ├── layout.tsx          # Root layout with TopBar
-│   ├── page.tsx            # Home page with chat
+│   ├── [locale]/
+│   │   ├── layout.tsx      # Localized root layout with TopBar
+│   │   ├── page.tsx        # Home page with chat
+│   │   ├── about/page.tsx
+│   │   └── portfolio/page.tsx
 │   ├── globals.css         # Global styles
-│   ├── about/
-│   │   └── page.tsx        # About page
-│   ├── portfolio/
-│   │   └── page.tsx        # Portfolio page
 │   └── api/
 │       └── chat/
 │           ├── route.ts    # Chat API endpoint
-│           └── knowledge.ts # Your information
+│           └── profile-knowledge.ts
+├── content/               # Canonical profile and project facts
+├── i18n/                  # Locale config, navigation, metadata
+├── messages/              # Seven translation catalogs
+├── proxy.ts               # Locale negotiation and legacy redirects
+├── tests/i18n.test.mjs     # Catalog and persistence checks
 ├── components/
 │   ├── TopBar.tsx          # Navigation bar
+│   ├── LanguageSwitcher.tsx
 │   └── ChatInterface.tsx   # Main chat UI
 └── public/                 # Static assets
 ```
 
 ## 🚧 TODO
 
-- [ ] Fill out knowledge base with your information ([app/api/chat/knowledge.ts](app/api/chat/knowledge.ts))
-- [ ] Update About page content ([app/about/page.tsx](app/about/page.tsx))
-- [ ] Add real projects to Portfolio ([app/portfolio/page.tsx](app/portfolio/page.tsx))
+- [ ] Review public knowledge base ([content/profile.json](content/profile.json))
+- [ ] Review translated content ([messages/](messages/))
+- [ ] Review portfolio project facts ([content/projects.ts](content/projects.ts))
 - [ ] Add your actual social media links
 - [ ] Get Together AI API key
 - [ ] Deploy to production

@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "Matt Kikuchi | Software Engineer",
+    "description": "Building solutions to complex problems in the FinTech and web3 space"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "language": "Language",
+    "logo": "k1kuma logo"
+  },
+  "chat": {
+    "greeting": "Hi! I'm an AI assistant that can answer questions about Matt Kikuchi. Ask me about his experience, projects, skills, or anything else.",
+    "questions": {
+      "role": "What's Matt's current role?",
+      "fintech": "Tell me about Matt's experience with FinTech",
+      "technologies": "What technologies does Matt work with?",
+      "background": "What's Matt's background story?"
+    },
+    "clear": "Clear Chat",
+    "send": "Send",
+    "retry": "Retry",
+    "error": "Error:",
+    "tryAsking": "Try asking:",
+    "placeholder": "Ask me anything about Matt...",
+    "inputLabel": "Your question about Matt",
+    "loading": "Preparing a reply",
+    "messageCount": "{count, plural, one {# message} other {# messages}}",
+    "tooLong": "Message too long ({count}/{limit} characters)",
+    "errors": {
+      "RATE_LIMITED": "Too many messages sent. Please wait a minute before trying again.",
+      "TIMEOUT": "Request timed out. Please check your connection and try again.",
+      "MESSAGE_TOO_LONG": "Message is too long. Please keep it under {limit} characters.",
+      "CONVERSATION_TOO_LONG": "Conversation too long. Please clear the chat and start a new conversation.",
+      "INVALID_REQUEST": "The message could not be sent because the request was invalid.",
+      "INVALID_LOCALE": "This language is not supported. Please select a supported language.",
+      "SERVICE_UNAVAILABLE": "Chat is temporarily unavailable. Please reach out to Matt via GitHub or LinkedIn.",
+      "NETWORK": "Sorry, I encountered an error. Please try again.",
+      "STORAGE": "Chat history could not be saved or restored on this device."
+    }
+  },
+  "about": {
+    "title": "About",
+    "journey": "The Journey",
+    "story": {
+      "gaming": "My path to software engineering started in an unexpected place: <highlight>gaming</highlight>. What began as a curiosity about how games worked evolved into a passion for programming.",
+      "baseball": "The turning point came when I discovered the power of <highlight>statistics in baseball</highlight>. Analyzing player performance, predicting outcomes, and uncovering patterns in data—that's when I realized software could transform information into insights.",
+      "education": "After graduating from the <accent>University of Western Ontario</accent> with a Computer Science degree in 2013, I've spent <highlight>13+ years</highlight> building software across diverse domains—from ATM systems and banking applications to travel platforms and insurance technology.",
+      "current": "Today, I'm a <accent>Senior Full-Stack Engineer at TrackInsight</accent>, a France-based fintech startup where I lead development initiatives in the <accent>ETF data and analytics space</accent>. I'm particularly proud of pioneering <emphasis>AI-assisted development</emphasis> across our engineering team, integrating tools like Claude and GitHub Copilot into our daily workflows."
+    },
+    "experience": "Experience",
+    "present": "Present",
+    "roles": {
+      "seniorFullStackRemote": "Senior Full-Stack Engineer (Remote)",
+      "seniorFullStack": "Senior Full-Stack Engineer",
+      "seniorBackend": "Senior Back-end Engineer",
+      "engineer": "Software Engineer"
+    },
+    "highlights": {
+      "trackinsight": "Led development on key features driving 2000+ new users per week and successfully migrating 50,000+ users. Pioneered AI coding assistant adoption across the team.",
+      "definity": "Enhanced insurance quoting platform and led modernization efforts. Implemented A/B testing resulting in improved conversion rates.",
+      "tripstack": "Led design of scalable web-scraping application achieving ~80% success rate across major airlines.",
+      "diebold": "Reduced ATM transaction times by 50% and implemented NFC/mobile authentication features.",
+      "phoenix": "Developed payments applications for major financial institutions including TD, BMO, and Bank of America."
+    },
+    "skills": "Skills & Expertise",
+    "skillGroups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "cloud": "Cloud & Tools",
+      "domains": "Domain Expertise",
+      "leadership": "Leadership",
+      "achievements": "Key Achievements"
+    },
+    "skillItems": {
+      "ai": "AI Tools (Claude, Copilot)",
+      "agile": "AGILE / CI/CD",
+      "fintech": "FinTech & ETF Analytics",
+      "banking": "Banking & Payments",
+      "insurance": "Insurance Technology",
+      "scraping": "Web Scraping",
+      "leadership": "Technical Leadership",
+      "mentoring": "Mentoring Engineers",
+      "review": "Code Review",
+      "planning": "Project Planning",
+      "migration": "50K+ user migration",
+      "growth": "2000+ weekly users growth",
+      "coverage": "0% → 60% test coverage",
+      "deployments": "50% faster deployments"
+    },
+    "interests": "Beyond Code",
+    "interestsText": "When I'm not coding, you'll find me on the golf course, diving deep into baseball statistics and analytics, or gaming—the hobby that first sparked my interest in programming. Based in <highlight>Toronto, Ontario</highlight>.",
+    "collaborate": "Let's collaborate",
+    "contactText": "Interested in collaborating or want to learn more? Let's connect.",
+    "email": "Email"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "intro": "Key projects and achievements from my 13+ years in software engineering—from FinTech platforms to AI adoption initiatives.",
+    "status": {
+      "live": "Live",
+      "inProgress": "In Progress",
+      "completed": "Completed"
+    },
+    "impact": "Impact:",
+    "viewLive": "View Live",
+    "more": "Want to Know More?",
+    "moreText": "Ask the AI assistant about any of these projects, or check out the About page for more details on my experience and skills.",
+    "chat": "Chat with AI",
+    "projects": {
+      "fundComparison": {
+        "title": "TrackInsight Fund Comparison Tool",
+        "description": "Led development of an ETF fund comparison feature that allows users to analyze and compare multiple funds side-by-side with comprehensive metrics and visualizations.",
+        "impact": "2000+ new users per week"
+      },
+      "portfolioManagement": {
+        "title": "Portfolio Management System",
+        "description": "Co-led development of a comprehensive portfolio management feature that successfully migrated users from legacy TrackInsight Classic to the modern platform.",
+        "impact": "50,000+ users migrated"
+      },
+      "enterprise": {
+        "title": "Enterprise B2B Platform",
+        "description": "Co-led transformation of core B2C features into a B2B SaaS product, opening new revenue streams for TrackInsight enterprise clients.",
+        "impact": "Significant new revenue streams"
+      },
+      "sonnet": {
+        "title": "Sonnet Insurance Quoting Platform",
+        "description": "Developed and enhanced the home and auto insurance quoting application at Definity Financial, implementing A/B testing and improving conversion rates through user experience optimizations.",
+        "impact": "Improved transaction rates through A/B testing"
+      },
+      "physiotherapy": {
+        "title": "Vaughan Physiotherapy",
+        "description": "Built a professional website for a local GTA physiotherapy clinic featuring service information, appointment booking, and responsive design for optimal patient experience."
+      },
+      "tigerDen": {
+        "title": "Tiger Den Labs",
+        "description": "Developed a Chinese and Western astrology application combining traditional and modern astrological systems for personalized insights and readings."
+      }
+    }
+  }
+}

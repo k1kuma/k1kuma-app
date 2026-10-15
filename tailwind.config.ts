@@ -21,7 +21,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'Fira Code', 'Monaco', 'Courier New', 'monospace'],
+        mono: ['var(--font-jetbrains-mono)', 'Monaco', 'Courier New', 'monospace'],
       },
     },
   },

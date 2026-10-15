@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "Matt Kikuchi | Engenheiro de software",
+    "description": "Criando soluções para problemas complexos nos setores de tecnologia financeira e web3"
+  },
+  "navigation": {
+    "home": "Início",
+    "about": "Sobre",
+    "portfolio": "Portfólio",
+    "language": "Idioma",
+    "logo": "Logotipo k1kuma"
+  },
+  "chat": {
+    "greeting": "Olá! Sou um assistente de IA que pode responder a perguntas sobre Matt Kikuchi. Pergunte sobre a experiência, os projetos, as habilidades dele ou qualquer outro assunto.",
+    "questions": {
+      "role": "Qual é o cargo atual de Matt?",
+      "fintech": "Conte-me sobre a experiência de Matt em tecnologia financeira",
+      "technologies": "Com quais tecnologias Matt trabalha?",
+      "background": "Qual é a trajetória de Matt?"
+    },
+    "clear": "Limpar conversa",
+    "send": "Enviar",
+    "retry": "Tentar novamente",
+    "error": "Erro:",
+    "tryAsking": "Experimente perguntar:",
+    "placeholder": "Pergunte qualquer coisa sobre Matt...",
+    "inputLabel": "Sua pergunta sobre Matt",
+    "loading": "Preparando uma resposta",
+    "messageCount": "{count, plural, one {# mensagem} other {# mensagens}}",
+    "tooLong": "Mensagem muito longa ({count}/{limit} caracteres)",
+    "errors": {
+      "RATE_LIMITED": "Muitas mensagens enviadas. Aguarde um minuto antes de tentar novamente.",
+      "TIMEOUT": "A solicitação expirou. Verifique sua conexão e tente novamente.",
+      "MESSAGE_TOO_LONG": "A mensagem é muito longa. Mantenha-a com menos de {limit} caracteres.",
+      "CONVERSATION_TOO_LONG": "A conversa está muito longa. Limpe o chat e comece uma nova conversa.",
+      "INVALID_REQUEST": "Não foi possível enviar a mensagem porque a solicitação era inválida.",
+      "INVALID_LOCALE": "Este idioma não é compatível. Selecione um idioma compatível.",
+      "SERVICE_UNAVAILABLE": "O chat está temporariamente indisponível. Entre em contato com Matt pelo GitHub ou LinkedIn.",
+      "NETWORK": "Desculpe, ocorreu um erro. Tente novamente.",
+      "STORAGE": "Não foi possível salvar ou restaurar o histórico do chat neste dispositivo."
+    }
+  },
+  "about": {
+    "title": "Sobre",
+    "journey": "Minha trajetória",
+    "story": {
+      "gaming": "Minha jornada até a engenharia de software começou em um lugar inesperado: os <highlight>jogos</highlight>. O que começou como curiosidade sobre como os jogos funcionavam se transformou em paixão por programação.",
+      "baseball": "A virada aconteceu quando descobri o poder das <highlight>estatísticas no beisebol</highlight>. Analisar o desempenho dos jogadores, prever resultados e encontrar padrões nos dados — foi então que percebi que o software podia transformar informações em conhecimento.",
+      "education": "Depois de me formar em Ciência da Computação na <accent>University of Western Ontario</accent> em 2013, passei <highlight>mais de 13 anos</highlight> desenvolvendo software em diferentes setores — de sistemas de caixas eletrônicos e aplicativos bancários a plataformas de viagens e tecnologia de seguros.",
+      "current": "Hoje, sou <accent>engenheiro sênior full-stack na TrackInsight</accent>, uma startup de tecnologia financeira sediada na França, onde lidero iniciativas de desenvolvimento na área de <accent>dados e análises de ETFs</accent>. Tenho especial orgulho de ter sido pioneiro no <emphasis>desenvolvimento assistido por IA</emphasis> em nossa equipe de engenharia, integrando ferramentas como Claude e GitHub Copilot ao nosso trabalho diário."
+    },
+    "experience": "Experiência",
+    "present": "Atual",
+    "roles": {
+      "seniorFullStackRemote": "Engenheiro sênior full-stack (remoto)",
+      "seniorFullStack": "Engenheiro sênior full-stack",
+      "seniorBackend": "Engenheiro sênior de back-end",
+      "engineer": "Engenheiro de software"
+    },
+    "highlights": {
+      "trackinsight": "Liderei o desenvolvimento de recursos essenciais que impulsionaram a chegada de mais de 2.000 novos usuários por semana e a migração bem-sucedida de mais de 50.000 usuários. Fui pioneiro na adoção de assistentes de programação com IA pela equipe.",
+      "definity": "Aprimorei a plataforma de cotação de seguros e liderei esforços de modernização. Implementei testes A/B que melhoraram as taxas de conversão.",
+      "tripstack": "Liderei o projeto de um aplicativo escalável de coleta de dados na web que alcançou uma taxa de sucesso de aproximadamente 80% nas principais companhias aéreas.",
+      "diebold": "Reduzi em 50% o tempo das transações em caixas eletrônicos e implementei recursos de autenticação NFC e móvel.",
+      "phoenix": "Desenvolvi aplicativos de pagamento para grandes instituições financeiras, incluindo TD, BMO e Bank of America."
+    },
+    "skills": "Habilidades e especialidades",
+    "skillGroups": {
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "cloud": "Nuvem e ferramentas",
+      "domains": "Áreas de especialização",
+      "leadership": "Liderança",
+      "achievements": "Principais conquistas"
+    },
+    "skillItems": {
+      "ai": "Ferramentas de IA (Claude, Copilot)",
+      "agile": "Ágil / CI/CD",
+      "fintech": "Tecnologia financeira e análise de ETFs",
+      "banking": "Bancos e pagamentos",
+      "insurance": "Tecnologia de seguros",
+      "scraping": "Coleta de dados na web",
+      "leadership": "Liderança técnica",
+      "mentoring": "Mentoria de engenheiros",
+      "review": "Revisão de código",
+      "planning": "Planejamento de projetos",
+      "migration": "Migração de mais de 50 mil usuários",
+      "growth": "Crescimento de mais de 2.000 usuários por semana",
+      "coverage": "Cobertura de testes: 0% → 60%",
+      "deployments": "Implantações 50% mais rápidas"
+    },
+    "interests": "Além do código",
+    "interestsText": "Quando não estou programando, você me encontra no campo de golfe, mergulhado nas estatísticas e análises de beisebol ou jogando — o hobby que despertou meu interesse por programação. Moro em <highlight>Toronto, Ontário</highlight>.",
+    "collaborate": "Vamos colaborar",
+    "contactText": "Tem interesse em colaborar ou quer saber mais? Vamos conversar.",
+    "email": "E-mail"
+  },
+  "portfolio": {
+    "title": "Portfólio",
+    "intro": "Principais projetos e conquistas dos meus mais de 13 anos em engenharia de software — de plataformas de tecnologia financeira a iniciativas de adoção de IA.",
+    "status": {
+      "live": "No ar",
+      "inProgress": "Em andamento",
+      "completed": "Concluído"
+    },
+    "impact": "Impacto:",
+    "viewLive": "Ver no ar",
+    "more": "Quer saber mais?",
+    "moreText": "Pergunte ao assistente de IA sobre qualquer um desses projetos ou acesse a página Sobre para saber mais sobre minha experiência e minhas habilidades.",
+    "chat": "Conversar com a IA",
+    "projects": {
+      "fundComparison": {
+        "title": "Ferramenta de comparação de fundos da TrackInsight",
+        "description": "Liderei o desenvolvimento de um recurso de comparação de fundos ETF que permite aos usuários analisar e comparar vários fundos lado a lado com métricas abrangentes e visualizações.",
+        "impact": "Mais de 2.000 novos usuários por semana"
+      },
+      "portfolioManagement": {
+        "title": "Sistema de gestão de portfólio",
+        "description": "Liderei em conjunto o desenvolvimento de um recurso completo de gestão de portfólio que migrou com sucesso os usuários do antigo TrackInsight Classic para a plataforma moderna.",
+        "impact": "Mais de 50.000 usuários migrados"
+      },
+      "enterprise": {
+        "title": "Plataforma B2B empresarial",
+        "description": "Liderei em conjunto a transformação dos principais recursos B2C em um produto SaaS B2B, abrindo novas fontes de receita para os clientes corporativos da TrackInsight.",
+        "impact": "Novas fontes de receita significativas"
+      },
+      "sonnet": {
+        "title": "Plataforma de cotação de seguros Sonnet",
+        "description": "Desenvolvi e aprimorei o aplicativo de cotação de seguros residenciais e automotivos da Definity Financial, implementando testes A/B e melhorando as taxas de conversão por meio de otimizações na experiência do usuário.",
+        "impact": "Melhoria nas taxas de transação por meio de testes A/B"
+      },
+      "physiotherapy": {
+        "title": "Vaughan Physiotherapy",
+        "description": "Criei um site profissional para uma clínica local de fisioterapia da região metropolitana de Toronto, com informações sobre serviços, agendamento de consultas e design responsivo para proporcionar uma experiência ideal aos pacientes."
+      },
+      "tigerDen": {
+        "title": "Tiger Den Labs",
+        "description": "Desenvolvi um aplicativo de astrologia chinesa e ocidental que combina sistemas astrológicos tradicionais e modernos para oferecer análises e leituras personalizadas."
+      }
+    }
+  }
+}

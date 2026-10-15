@@ -5,23 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import DOMPurify from 'isomorphic-dompurify'
+import { useLocale, useTranslations } from 'next-intl'
+import { ChatMessage, ErrorCode, MAX_MESSAGE_LENGTH, STORAGE_KEY, conversationMessages, isErrorCode, restoreMessages } from '@/lib/chat'
 
 // Constants
-const MAX_MESSAGE_LENGTH = 1000
 const REQUEST_TIMEOUT = 30000 // 30 seconds
-const STORAGE_KEY = 'chat-messages'
-
-interface Message {
-  role: 'user' | 'assistant'
-  content: string
-  error?: boolean
-  errorType?: 'rate-limit' | 'timeout' | 'network' | 'validation' | 'service'
-}
-
-const INITIAL_MESSAGE: Message = {
-  role: 'assistant',
-  content: "Hi! I'm an AI assistant that can answer questions about Matt Kikuchi. Ask me about his experience, projects, skills, or anything else.",
-}
+const INITIAL_MESSAGE: ChatMessage = { kind: 'greeting' }
 
 // Component to render message content with markdown support
 function MessageContent({ content }: { content: string }) {
@@ -108,29 +97,32 @@ function MessageContent({ content }: { content: string }) {
 }
 
 export default function ChatInterface() {
-  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE])
+  const t = useTranslations('chat')
+  const locale = useLocale()
+  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE])
   const [hasLoadedMessages, setHasLoadedMessages] = useState(false)
+  const [storageError, setStorageError] = useState(false)
 
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const [validationError, setValidationError] = useState<string>('')
+  const [validationCount, setValidationCount] = useState<number | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const abortControllerRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setMessages(parsed)
-        }
-      } catch {
-        localStorage.removeItem(STORAGE_KEY)
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY)
+      if (saved) {
+        const restored = restoreMessages(JSON.parse(saved))
+        setMessages(restored.length ? restored : [INITIAL_MESSAGE])
       }
+    } catch (error) {
+      console.error('Unable to restore chat history:', error)
+      setStorageError(true)
     }
     setHasLoadedMessages(true)
+    return () => abortControllerRef.current?.abort()
   }, [])
 
   const scrollToBottom = () => {
@@ -144,63 +136,55 @@ export default function ChatInterface() {
   // Save messages to localStorage whenever they change
   useEffect(() => {
     if (hasLoadedMessages && messages.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, messages }))
+      } catch (error) {
+        console.error('Unable to save chat history:', error)
+        setStorageError(true)
+      }
     }
   }, [hasLoadedMessages, messages])
 
   const suggestedQuestions = [
-    "What's Matt's current role?",
-    "Tell me about Matt's experience with FinTech",
-    "What technologies does Matt work with?",
-    "What's Matt's background story?",
+    t('questions.role'),
+    t('questions.fintech'),
+    t('questions.technologies'),
+    t('questions.background'),
   ]
 
   const clearConversation = () => {
+    abortControllerRef.current?.abort()
     setMessages([INITIAL_MESSAGE])
-    localStorage.removeItem(STORAGE_KEY)
     setInput('')
-    setValidationError('')
+    setValidationCount(null)
   }
 
-  const getErrorMessage = (errorType: Message['errorType']): string => {
-    switch (errorType) {
-      case 'rate-limit':
-        return "Too many messages sent. Please wait a minute before trying again."
-      case 'timeout':
-        return "Request timed out. Please check your connection and try again."
-      case 'validation':
-        return "Message is too long. Please keep it under 1000 characters."
-      case 'service':
-        return "Chat is temporarily unavailable because its AI service is not configured correctly."
-      case 'network':
-      default:
-        return "Sorry, I encountered an error. Please try again."
-    }
-  }
+  const getErrorMessage = (code: ErrorCode): string => t(`errors.${code}`, { limit: MAX_MESSAGE_LENGTH })
 
   const retryMessage = async (messageIndex: number) => {
     // Find the user message that caused the error
-    if (messageIndex === 0 || messages[messageIndex].role !== 'assistant') return
+    if (isLoading || messageIndex === 0 || messages[messageIndex].kind !== 'error') return
 
     const userMessage = messages[messageIndex - 1]
-    if (userMessage.role !== 'user') return
+    if (userMessage.kind !== 'conversation' || userMessage.role !== 'user') return
 
     // Remove the error message
     const newMessages = messages.slice(0, messageIndex)
     setMessages(newMessages)
     
     // Retry sending the message
-    await sendMessage(userMessage.content, newMessages)
+    await sendMessage(newMessages)
   }
 
-  const sendMessage = async (userMessage: string, currentMessages: Message[]) => {
+  const sendMessage = async (currentMessages: ChatMessage[]) => {
     setIsLoading(true)
-    setValidationError('')
+    setValidationCount(null)
 
     // Create abort controller for timeout
-    abortControllerRef.current = new AbortController()
+    const controller = new AbortController()
+    abortControllerRef.current = controller
     const timeoutId = setTimeout(() => {
-      abortControllerRef.current?.abort()
+      controller.abort()
     }, REQUEST_TIMEOUT)
 
     try {
@@ -210,65 +194,35 @@ export default function ChatInterface() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          messages: currentMessages,
+          locale,
+          messages: conversationMessages(currentMessages),
         }),
-        signal: abortControllerRef.current.signal,
+        signal: controller.signal,
       })
 
-      clearTimeout(timeoutId)
-
-      if (response.status === 429) {
-        // Rate limit error
-        setMessages([
-          ...currentMessages,
-          {
-            role: 'assistant',
-            content: getErrorMessage('rate-limit'),
-            error: true,
-            errorType: 'rate-limit',
-          },
-        ])
-        return
-      }
-
-      if (response.status === 503) {
-        setMessages([
-          ...currentMessages,
-          {
-            role: 'assistant',
-            content: getErrorMessage('service'),
-            error: true,
-            errorType: 'service',
-          },
-        ])
-        return
-      }
-
+      const data: unknown = await response.json()
       if (!response.ok) {
-        throw new Error('Failed to get response')
+        if (!data || typeof data !== 'object' || !('code' in data) || !isErrorCode(data.code)) {
+          throw new Error(`Unexpected chat error response: ${response.status}`)
+        }
+        setMessages([...currentMessages, { kind: 'error', code: data.code }])
+        return
       }
 
-      const data = await response.json()
-      setMessages([...currentMessages, { role: 'assistant', content: data.message }])
-    } catch (error: any) {
-      clearTimeout(timeoutId)
+      if (!data || typeof data !== 'object' || !('message' in data) || typeof data.message !== 'string' || !data.message.trim()) {
+        throw new Error('Invalid chat response')
+      }
+      if (!controller.signal.aborted) {
+        setMessages([...currentMessages, { kind: 'conversation', role: 'assistant', content: data.message }])
+      }
+    } catch (error: unknown) {
       console.error('Error:', error)
-
-      let errorType: Message['errorType'] = 'network'
-      if (error.name === 'AbortError') {
-        errorType = 'timeout'
-      }
-
-      setMessages([
-        ...currentMessages,
-        {
-          role: 'assistant',
-          content: getErrorMessage(errorType),
-          error: true,
-          errorType,
-        },
-      ])
+      setMessages(current => current === currentMessages
+        ? [...currentMessages, { kind: 'error', code: error instanceof Error && error.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK' }]
+        : current)
     } finally {
+      clearTimeout(timeoutId)
+      abortControllerRef.current = null
       setIsLoading(false)
       inputRef.current?.focus()
     }
@@ -282,19 +236,19 @@ export default function ChatInterface() {
     if (!userMessage) return
 
     if (userMessage.length > MAX_MESSAGE_LENGTH) {
-      setValidationError(`Message too long (${userMessage.length}/${MAX_MESSAGE_LENGTH} characters)`)
+      setValidationCount(userMessage.length)
       return
     }
 
     if (isLoading) return
 
     // Add user message
-    const newMessages: Message[] = [...messages, { role: 'user', content: userMessage }]
+    const newMessages: ChatMessage[] = [...messages, { kind: 'conversation', role: 'user', content: userMessage }]
     setMessages(newMessages)
     setInput('')
-    setValidationError('')
+    setValidationCount(null)
 
-    await sendMessage(userMessage, newMessages)
+    await sendMessage(newMessages)
   }
 
   const charCount = input.length
@@ -307,17 +261,19 @@ export default function ChatInterface() {
 
   return (
     <div className="flex flex-col h-[600px] border border-terminal-green/30 rounded-lg bg-terminal-bg/50 backdrop-blur-sm shadow-2xl">
+      {storageError && <p role="alert" className="px-4 py-2 text-xs text-terminal-yellow">{t('errors.STORAGE')}</p>}
       {/* Header with Clear Button */}
       {messages.length > 1 && (
         <div className="border-b border-terminal-green/20 px-4 py-2 flex justify-between items-center">
           <span className="text-xs text-terminal-text/50">
-            {messages.length - 1} {messages.length === 2 ? 'message' : 'messages'}
+            {t('messageCount', { count: conversationMessages(messages).length })}
           </span>
           <button
             onClick={clearConversation}
+            disabled={isLoading}
             className="text-xs px-3 py-1 text-terminal-yellow/80 hover:text-terminal-yellow border border-terminal-yellow/30 hover:border-terminal-yellow/50 rounded transition-colors"
           >
-            Clear Chat
+            {t('clear')}
           </button>
         </div>
       )}
@@ -331,33 +287,34 @@ export default function ChatInterface() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`flex ${message.kind === 'conversation' && message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
                 className={`max-w-[85%] md:max-w-[75%] rounded-lg px-4 py-3 ${
-                  message.role === 'user'
+                  message.kind === 'conversation' && message.role === 'user'
                     ? 'bg-terminal-green/20 text-terminal-text border border-terminal-green/30'
-                    : message.error
+                    : message.kind === 'error'
                     ? 'bg-red-900/20 text-terminal-text border border-red-500/30'
                     : 'bg-terminal-bg border border-terminal-cyan/20 text-terminal-text'
                 }`}
               >
-                {message.role === 'assistant' && !message.error && (
+                {(message.kind === 'greeting' || (message.kind === 'conversation' && message.role === 'assistant')) && (
                   <span className="text-terminal-cyan text-xs font-bold">k1kuma-bot:</span>
                 )}
-                {message.error && (
-                  <span className="text-red-400 text-xs font-bold">Error:</span>
+                {message.kind === 'error' && (
+                  <span className="text-red-400 text-xs font-bold">{t('error')}</span>
                 )}
                 <div className="text-sm mt-1 whitespace-pre-wrap leading-relaxed">
-                  <MessageContent content={message.content} />
+                  <MessageContent content={message.kind === 'greeting' ? t('greeting') : message.kind === 'error' ? getErrorMessage(message.code) : message.content} />
                 </div>
                 {/* Retry button for error messages */}
-                {message.error && (
+                {message.kind === 'error' && (
                   <button
                     onClick={() => retryMessage(index)}
+                    disabled={isLoading}
                     className="mt-2 text-xs px-3 py-1 bg-terminal-yellow/20 text-terminal-yellow border border-terminal-yellow/30 rounded hover:bg-terminal-yellow/30 transition-colors"
                   >
-                    Retry
+                    {t('retry')}
                   </button>
                 )}
               </div>
@@ -370,6 +327,8 @@ export default function ChatInterface() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="flex justify-start"
+            role="status"
+            aria-label={t('loading')}
           >
             <div className="bg-terminal-bg border border-terminal-cyan/20 rounded-lg px-4 py-3">
               <div className="flex space-x-2">
@@ -386,12 +345,13 @@ export default function ChatInterface() {
       {/* Suggested Questions - Only show at start */}
       {messages.length === 1 && (
         <div className="px-4 pb-3">
-          <p className="text-xs text-terminal-text/50 mb-2">Try asking:</p>
+          <p className="text-xs text-terminal-text/50 mb-2">{t('tryAsking')}</p>
           <div className="flex flex-wrap gap-2">
             {suggestedQuestions.map((question, index) => (
               <button
                 key={index}
                 onClick={(e) => handleSubmit(e, question)}
+                disabled={isLoading}
                 className="text-xs px-3 py-1.5 rounded border border-terminal-green/30 text-terminal-green/80 hover:bg-terminal-green/10 hover:text-terminal-green transition-colors"
               >
                 {question}
@@ -404,9 +364,9 @@ export default function ChatInterface() {
       {/* Input Form */}
       <form onSubmit={handleSubmit} className="border-t border-terminal-green/20 p-4">
         {/* Validation error message */}
-        {validationError && (
+        {validationCount !== null && (
           <div className="mb-2 text-xs text-red-400 bg-red-900/20 border border-red-500/30 rounded px-3 py-1.5">
-            {validationError}
+            {t('tooLong', { count: validationCount, limit: MAX_MESSAGE_LENGTH })}
           </div>
         )}
 
@@ -417,9 +377,10 @@ export default function ChatInterface() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask me anything about Matt..."
+            placeholder={t('placeholder')}
+            aria-label={t('inputLabel')}
             disabled={isLoading}
-            className="flex-1 bg-transparent border-none outline-none text-terminal-text placeholder-terminal-text/30 text-sm disabled:opacity-50"
+            className="flex-1 min-w-0 bg-transparent border-none outline-none text-terminal-text placeholder-terminal-text/30 text-sm disabled:opacity-50"
             autoFocus
           />
           <button
@@ -427,7 +388,7 @@ export default function ChatInterface() {
             disabled={isLoading || !input.trim() || isOverLimit}
             className="px-4 py-2 bg-terminal-green/20 text-terminal-green rounded border border-terminal-green/30 hover:bg-terminal-green/30 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm font-medium"
           >
-            Send
+            {t('send')}
           </button>
         </div>
 

@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
 import OpenAI from 'openai'
 import { knowledgeBase } from './profile-knowledge'
+import { isLocale, responseLanguages } from '@/i18n/locales'
+import { ErrorCode, validateConversation } from '@/lib/chat'
 
 // Configuration
 const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
 const RATE_LIMIT_MAX_REQUESTS = 10 // 10 requests per minute
-const MAX_MESSAGE_LENGTH = 1000 // characters
-const MAX_CONVERSATION_DEPTH = 20 // total messages
 const MAX_HISTORY_SENT = 10 // only send last 10 messages to API
 
 // System prompt with strict restrictions
@@ -39,13 +39,8 @@ ${knowledgeBase}
 
 Remember: You represent Matt's professional brand. Be helpful, accurate, and stay on topic.`
 
-interface Message {
-  role: 'user' | 'assistant' | 'system'
-  content: string
-}
-
-interface RequestBody {
-  messages: Message[]
+function errorResponse(code: ErrorCode, status: number) {
+  return NextResponse.json({ code }, { status })
 }
 
 // Simple in-memory rate limiting (resets on server restart)
@@ -105,56 +100,30 @@ export async function POST(req: Request) {
     // Rate limiting check
     const rateLimitKey = getRateLimitKey(req)
     if (!checkRateLimit(rateLimitKey)) {
-      return NextResponse.json(
-        { 
-          message: "Too many requests. Please wait a moment before trying again." 
-        },
-        { status: 429 }
-      )
+      return errorResponse('RATE_LIMITED', 429)
     }
 
-    const body: RequestBody = await req.json()
-    const { messages } = body
+    let body: unknown
+    try {
+      body = await req.json()
+    } catch (error) {
+      console.warn('Invalid chat request JSON:', error)
+      return errorResponse('INVALID_REQUEST', 400)
+    }
 
     // Input validation
-    if (!messages || !Array.isArray(messages)) {
-      return NextResponse.json(
-        { message: "Invalid request format." },
-        { status: 400 }
-      )
+    if (!body || typeof body !== 'object' || !('messages' in body) || !Array.isArray(body.messages)) {
+      return errorResponse('INVALID_REQUEST', 400)
     }
-
-    if (messages.length > MAX_CONVERSATION_DEPTH) {
-      return NextResponse.json(
-        { message: "Conversation too long. Please start a new conversation." },
-        { status: 400 }
-      )
-    }
-
-    // Validate individual messages
-    for (const msg of messages) {
-      if (!msg.content || typeof msg.content !== 'string') {
-        return NextResponse.json(
-          { message: "Invalid message format." },
-          { status: 400 }
-        )
-      }
-      
-      if (msg.content.length > MAX_MESSAGE_LENGTH) {
-        return NextResponse.json(
-          { message: "Message too long. Please keep messages under 1000 characters." },
-          { status: 400 }
-        )
-      }
-    }
+    if (!('locale' in body) || !isLocale(body.locale)) return errorResponse('INVALID_LOCALE', 400)
+    const { locale } = body
+    const validated = validateConversation(body.messages)
+    if ('code' in validated) return errorResponse(validated.code, 400)
+    const { messages } = validated
 
     if (!process.env.TOGETHER_API_KEY) {
-      return NextResponse.json(
-        { 
-          message: "Chat is currently unavailable. Please reach out to Matt directly via GitHub or LinkedIn." 
-        },
-        { status: 500 }
-      )
+      console.error('Chat service is missing TOGETHER_API_KEY')
+      return errorResponse('SERVICE_UNAVAILABLE', 503)
     }
 
     // Limit conversation history sent to API (keeps costs down and context focused)
@@ -169,7 +138,13 @@ export async function POST(req: Request) {
     const completion = await together.chat.completions.create({
       model: process.env.TOGETHER_MODEL || 'MiniMaxAI/MiniMax-M3',
       messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
+        {
+          role: 'system',
+          content: `${SYSTEM_PROMPT}
+
+RESPONSE LANGUAGE:
+Default to ${responseLanguages[locale]} for all answers, including off-topic redirects and unknown-information responses. Translate the example responses above instead of repeating them in English. If the user explicitly asks for another response language, honor that request. Preserve proper names, technology names, URLs and numerical facts. For Chinese, use the requested script and regional conventions.`,
+        },
         ...recentMessages.map(msg => ({
           role: msg.role,
           content: msg.content,
@@ -179,24 +154,20 @@ export async function POST(req: Request) {
       max_tokens: 500, // Keep responses concise
     })
 
-    const assistantMessage = completion.choices[0].message.content
+    const assistantMessage = completion.choices[0]?.message.content
+    if (!assistantMessage?.trim()) {
+      console.error('Chat provider returned an empty response')
+      return errorResponse('SERVICE_UNAVAILABLE', 503)
+    }
 
     return NextResponse.json({ message: assistantMessage })
   } catch (error) {
     console.error('Chat API Error:', error)
 
     if (error instanceof OpenAI.AuthenticationError) {
-      return NextResponse.json(
-        { message: "Chat is temporarily unavailable because its AI service is not configured correctly." },
-        { status: 503 }
-      )
+      return errorResponse('SERVICE_UNAVAILABLE', 503)
     }
 
-    return NextResponse.json(
-      { 
-        message: "I'm having trouble responding right now. Please try again or reach out to Matt directly." 
-      },
-      { status: 500 }
-    )
+    return errorResponse('SERVICE_UNAVAILABLE', 503)
   }
 }

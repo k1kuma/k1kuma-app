@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "Matt Kikuchi | 软件工程师",
+    "description": "为金融科技和 web3 领域的复杂问题构建解决方案"
+  },
+  "navigation": {
+    "home": "首页",
+    "about": "关于",
+    "portfolio": "作品集",
+    "language": "语言",
+    "logo": "k1kuma 标志"
+  },
+  "chat": {
+    "greeting": "你好！我是 AI 助手，可以回答有关 Matt Kikuchi 的问题。你可以问我他的工作经历、项目、技能或其他任何内容。",
+    "questions": {
+      "role": "Matt 目前担任什么职位？",
+      "fintech": "介绍一下 Matt 在金融科技领域的经验",
+      "technologies": "Matt 使用哪些技术？",
+      "background": "Matt 的经历是什么？"
+    },
+    "clear": "清空聊天",
+    "send": "发送",
+    "retry": "重试",
+    "error": "错误：",
+    "tryAsking": "试着这样提问：",
+    "placeholder": "想问 Matt 什么都可以……",
+    "inputLabel": "关于 Matt 的问题",
+    "loading": "正在准备回复",
+    "messageCount": "{count} 条消息",
+    "tooLong": "消息过长（{count}/{limit} 个字符）",
+    "errors": {
+      "RATE_LIMITED": "发送的消息过多。请等待一分钟后再试。",
+      "TIMEOUT": "请求超时。请检查网络连接后重试。",
+      "MESSAGE_TOO_LONG": "消息过长。请控制在 {limit} 个字符以内。",
+      "CONVERSATION_TOO_LONG": "对话过长。请清空聊天并开始新的对话。",
+      "INVALID_REQUEST": "请求无效，无法发送该消息。",
+      "INVALID_LOCALE": "暂不支持此语言。请选择受支持的语言。",
+      "SERVICE_UNAVAILABLE": "聊天服务暂时不可用。请通过 GitHub 或 LinkedIn 联系 Matt。",
+      "NETWORK": "抱歉，发生了错误。请重试。",
+      "STORAGE": "无法在此设备上保存或恢复聊天记录。"
+    }
+  },
+  "about": {
+    "title": "关于",
+    "journey": "职业历程",
+    "story": {
+      "gaming": "我走上软件工程之路的起点出乎意料：<highlight>电子游戏</highlight>。最初只是好奇游戏如何运作，后来逐渐发展成对编程的热爱。",
+      "baseball": "转折点是我发现了<highlight>棒球数据统计</highlight>的力量。分析球员表现、预测结果、从数据中发现规律——那时我意识到，软件能够将信息转化为洞见。",
+      "education": "2013 年，我毕业于<accent>University of Western Ontario</accent>，获得计算机科学学位。此后我在多个领域构建软件，至今已有<highlight>13 年以上</highlight>经验，涉及 ATM 系统、银行应用、旅游平台和保险科技。",
+      "current": "如今，我在总部位于法国的金融科技初创公司 TrackInsight 担任<accent>高级全栈工程师</accent>，负责推动<accent>ETF 数据与分析</accent>领域的开发工作。我尤其自豪的是，在整个工程团队率先推广<emphasis>AI 辅助开发</emphasis>，并将 Claude 和 GitHub Copilot 等工具融入日常工作流程。"
+    },
+    "experience": "工作经历",
+    "present": "至今",
+    "roles": {
+      "seniorFullStackRemote": "高级全栈工程师（远程）",
+      "seniorFullStack": "高级全栈工程师",
+      "seniorBackend": "高级后端工程师",
+      "engineer": "软件工程师"
+    },
+    "highlights": {
+      "trackinsight": "主导关键功能开发，每周带来 2,000 多名新用户，并成功迁移 50,000 多名用户。在团队中率先推动 AI 编程助手的应用。",
+      "definity": "改进保险报价平台并主导现代化工作。实施 A/B 测试，提升了转化率。",
+      "tripstack": "主导设计可扩展的网页抓取应用，在各大航空公司相关场景中实现约 80% 的成功率。",
+      "diebold": "将 ATM 交易时间缩短 50%，并实现 NFC 和移动身份验证功能。",
+      "phoenix": "为包括 TD、BMO 和 Bank of America 在内的大型金融机构开发支付应用。"
+    },
+    "skills": "技能与专长",
+    "skillGroups": {
+      "frontend": "前端",
+      "backend": "后端",
+      "cloud": "云与工具",
+      "domains": "专业领域",
+      "leadership": "领导力",
+      "achievements": "主要成就"
+    },
+    "skillItems": {
+      "ai": "AI 工具（Claude、Copilot）",
+      "agile": "敏捷 / CI/CD",
+      "fintech": "金融科技与 ETF 分析",
+      "banking": "银行与支付",
+      "insurance": "保险科技",
+      "scraping": "网页抓取",
+      "leadership": "技术领导力",
+      "mentoring": "工程师指导",
+      "review": "代码审查",
+      "planning": "项目规划",
+      "migration": "迁移 50,000 多名用户",
+      "growth": "每周新增 2,000 多名用户",
+      "coverage": "测试覆盖率 0% → 60%",
+      "deployments": "部署速度提升 50%"
+    },
+    "interests": "代码之外",
+    "interestsText": "不写代码时，你会发现我在高尔夫球场挥杆、深入研究棒球数据与分析，或玩游戏——正是这项爱好最初激发了我对编程的兴趣。我目前居住在<highlight>加拿大安大略省多伦多</highlight>。",
+    "collaborate": "期待合作",
+    "contactText": "想要合作或了解更多？欢迎联系我。",
+    "email": "电子邮件"
+  },
+  "portfolio": {
+    "title": "作品集",
+    "intro": "我在软件工程领域 13 年以上的主要项目与成就，涵盖金融科技平台和 AI 应用推广等方面。",
+    "status": {
+      "live": "已上线",
+      "inProgress": "进行中",
+      "completed": "已完成"
+    },
+    "impact": "成果：",
+    "viewLive": "查看线上版本",
+    "more": "想了解更多？",
+    "moreText": "可以向 AI 助手询问这些项目，也可以访问“关于”页面，进一步了解我的工作经历和技能。",
+    "chat": "与 AI 聊天",
+    "projects": {
+      "fundComparison": {
+        "title": "TrackInsight 基金比较工具",
+        "description": "主导 ETF 基金比较功能的开发，用户可借助全面的指标和可视化图表并排分析和比较多只基金。",
+        "impact": "每周新增 2,000 多名用户"
+      },
+      "portfolioManagement": {
+        "title": "投资组合管理系统",
+        "description": "共同主导全面的投资组合管理功能开发，成功将用户从旧版 TrackInsight Classic 迁移至现代平台。",
+        "impact": "已迁移 50,000 多名用户"
+      },
+      "enterprise": {
+        "title": "企业级 B2B 平台",
+        "description": "共同主导将核心 B2C 功能转型为 B2B SaaS 产品，为 TrackInsight 企业客户开辟新的收入来源。",
+        "impact": "显著拓展新的收入来源"
+      },
+      "sonnet": {
+        "title": "Sonnet 保险报价平台",
+        "description": "为 Definity Financial 开发并改进房屋和汽车保险报价应用，通过实施 A/B 测试和优化用户体验提升转化率。",
+        "impact": "通过 A/B 测试提升交易转化率"
+      },
+      "physiotherapy": {
+        "title": "Vaughan Physiotherapy",
+        "description": "为大多伦多地区的一家本地理疗诊所构建专业网站，提供服务信息、预约功能和响应式设计，为患者带来理想的使用体验。"
+      },
+      "tigerDen": {
+        "title": "Tiger Den Labs",
+        "description": "开发融合中国与西方占星术的应用，将传统和现代占星体系结合起来，提供个性化解读与分析。"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "title": "Matt Kikuchi | ソフトウェアエンジニア",
+    "description": "フィンテックとweb3の分野における複雑な課題を解決するソリューションを構築"
+  },
+  "navigation": {
+    "home": "ホーム",
+    "about": "プロフィール",
+    "portfolio": "ポートフォリオ",
+    "language": "言語",
+    "logo": "k1kumaのロゴ"
+  },
+  "chat": {
+    "greeting": "こんにちは！Matt Kikuchiについての質問に答えるAIアシスタントです。経験、プロジェクト、スキルなど、何でもお尋ねください。",
+    "questions": {
+      "role": "Mattの現在の役職は何ですか？",
+      "fintech": "Mattのフィンテック分野での経験について教えてください",
+      "technologies": "Mattはどのような技術を使っていますか？",
+      "background": "Mattのこれまでの経歴を教えてください"
+    },
+    "clear": "チャットを消去",
+    "send": "送信",
+    "retry": "再試行",
+    "error": "エラー：",
+    "tryAsking": "次のように質問してみてください：",
+    "placeholder": "Mattについて何でも質問してください...",
+    "inputLabel": "Mattについての質問",
+    "loading": "回答を準備しています",
+    "messageCount": "{count}件のメッセージ",
+    "tooLong": "メッセージが長すぎます（{count}/{limit}文字）",
+    "errors": {
+      "RATE_LIMITED": "メッセージが多すぎます。1分待ってからもう一度お試しください。",
+      "TIMEOUT": "リクエストがタイムアウトしました。接続を確認して、もう一度お試しください。",
+      "MESSAGE_TOO_LONG": "メッセージが長すぎます。{limit}文字未満にしてください。",
+      "CONVERSATION_TOO_LONG": "会話が長すぎます。チャットを消去して、新しい会話を始めてください。",
+      "INVALID_REQUEST": "リクエストが無効なため、メッセージを送信できませんでした。",
+      "INVALID_LOCALE": "この言語には対応していません。対応言語を選択してください。",
+      "SERVICE_UNAVAILABLE": "チャットは一時的に利用できません。GitHubまたはLinkedInからMattにお問い合わせください。",
+      "NETWORK": "申し訳ありません。エラーが発生しました。もう一度お試しください。",
+      "STORAGE": "このデバイスでチャット履歴を保存または復元できませんでした。"
+    }
+  },
+  "about": {
+    "title": "プロフィール",
+    "journey": "これまでの歩み",
+    "story": {
+      "gaming": "ソフトウェアエンジニアへの道は、思いがけない場所から始まりました。それは<highlight>ゲーム</highlight>です。ゲームの仕組みへの好奇心が、やがてプログラミングへの情熱に変わりました。",
+      "baseball": "転機となったのは、<highlight>野球の統計</highlight>の力に気づいたことです。選手の成績を分析し、結果を予測し、データの傾向を見つける中で、ソフトウェアが情報を洞察へと変えられることを実感しました。",
+      "education": "2013年に<accent>University of Western Ontario</accent>でコンピューターサイエンスの学位を取得して以来、<highlight>13年以上</highlight>にわたり、ATMシステムや銀行アプリケーションから旅行プラットフォーム、保険テクノロジーまで、幅広い分野のソフトウェアを開発してきました。",
+      "current": "現在は、フランスを拠点とするフィンテック系スタートアップTrackInsightで、<accent>シニア・フルスタックエンジニア</accent>として<accent>ETFデータと分析</accent>分野の開発を主導しています。特に、ClaudeやGitHub Copilotなどのツールを日々のワークフローに取り入れ、エンジニアリングチーム全体で<emphasis>AI支援開発</emphasis>を先駆けて導入したことを誇りに思っています。"
+    },
+    "experience": "職務経歴",
+    "present": "現在",
+    "roles": {
+      "seniorFullStackRemote": "シニア・フルスタックエンジニア（リモート）",
+      "seniorFullStack": "シニア・フルスタックエンジニア",
+      "seniorBackend": "シニア・バックエンドエンジニア",
+      "engineer": "ソフトウェアエンジニア"
+    },
+    "highlights": {
+      "trackinsight": "週2,000人以上の新規ユーザー獲得と、50,000人以上のユーザー移行を成功に導く主要機能の開発を主導。チーム全体でのAIコーディングアシスタント導入を先駆けて推進しました。",
+      "definity": "保険見積もりプラットフォームを強化し、モダナイゼーションを主導。コンバージョン率の向上につながるA/Bテストを実施しました。",
+      "tripstack": "主要航空会社全体で約80%の成功率を達成する、拡張性の高いWebスクレイピングアプリケーションの設計を主導しました。",
+      "diebold": "ATM取引時間を50%短縮し、NFCおよびモバイル認証機能を実装しました。",
+      "phoenix": "TD、BMO、Bank of Americaを含む大手金融機関向けの決済アプリケーションを開発しました。"
+    },
+    "skills": "スキルと専門知識",
+    "skillGroups": {
+      "frontend": "フロントエンド",
+      "backend": "バックエンド",
+      "cloud": "クラウドとツール",
+      "domains": "専門分野",
+      "leadership": "リーダーシップ",
+      "achievements": "主な実績"
+    },
+    "skillItems": {
+      "ai": "AIツール（Claude、Copilot）",
+      "agile": "アジャイル / CI/CD",
+      "fintech": "フィンテックとETF分析",
+      "banking": "銀行・決済",
+      "insurance": "保険テクノロジー",
+      "scraping": "Webスクレイピング",
+      "leadership": "技術リーダーシップ",
+      "mentoring": "エンジニアのメンタリング",
+      "review": "コードレビュー",
+      "planning": "プロジェクト計画",
+      "migration": "50,000人以上のユーザー移行",
+      "growth": "週2,000人以上のユーザー増加",
+      "coverage": "テストカバレッジ 0% → 60%",
+      "deployments": "デプロイを50%高速化"
+    },
+    "interests": "コード以外の楽しみ",
+    "interestsText": "コーディングをしていないときは、ゴルフコースで過ごしたり、野球の統計や分析を深く掘り下げたり、プログラミングに興味を持つきっかけとなったゲームを楽しんだりしています。<highlight>カナダ・オンタリオ州トロント</highlight>在住です。",
+    "collaborate": "一緒に取り組みましょう",
+    "contactText": "一緒に仕事をしたい方や、もっと詳しく知りたい方は、ぜひご連絡ください。",
+    "email": "メール"
+  },
+  "portfolio": {
+    "title": "ポートフォリオ",
+    "intro": "フィンテックプラットフォームからAI導入の取り組みまで、ソフトウェアエンジニアとして13年以上にわたり携わった主なプロジェクトと実績をご紹介します。",
+    "status": {
+      "live": "公開中",
+      "inProgress": "進行中",
+      "completed": "完了"
+    },
+    "impact": "成果：",
+    "viewLive": "公開サイトを見る",
+    "more": "もっと知りたいですか？",
+    "moreText": "これらのプロジェクトについてAIアシスタントに質問するか、プロフィールページで経験やスキルの詳細をご覧ください。",
+    "chat": "AIとチャット",
+    "projects": {
+      "fundComparison": {
+        "title": "TrackInsight ファンド比較ツール",
+        "description": "包括的な指標とビジュアライゼーションを使い、複数のETFを並べて分析・比較できるファンド比較機能の開発を主導しました。",
+        "impact": "週2,000人以上の新規ユーザー"
+      },
+      "portfolioManagement": {
+        "title": "ポートフォリオ管理システム",
+        "description": "従来のTrackInsight Classicから最新プラットフォームへのユーザー移行を成功させた、包括的なポートフォリオ管理機能の開発を共同で主導しました。",
+        "impact": "50,000人以上のユーザーを移行"
+      },
+      "enterprise": {
+        "title": "エンタープライズ向けB2Bプラットフォーム",
+        "description": "中核となるB2C機能をB2B SaaS製品へと変革する取り組みを共同で主導し、TrackInsightの法人顧客に新たな収益源をもたらしました。",
+        "impact": "大幅な新規収益源"
+      },
+      "sonnet": {
+        "title": "Sonnet 保険見積もりプラットフォーム",
+        "description": "Definity Financialの住宅・自動車保険見積もりアプリケーションを開発・強化しました。A/Bテストを実施し、ユーザー体験の最適化を通じてコンバージョン率を改善しました。",
+        "impact": "A/Bテストによる取引率の改善"
+      },
+      "physiotherapy": {
+        "title": "Vaughan Physiotherapy",
+        "description": "トロント大都市圏にある地域の理学療法クリニック向けに、サービス情報、予約機能、患者にとって使いやすいレスポンシブデザインを備えたプロフェッショナルなWebサイトを構築しました。"
+      },
+      "tigerDen": {
+        "title": "Tiger Den Labs",
+        "description": "中国と西洋の占星術アプリケーションを開発し、伝統的・現代的な占星術の体系を組み合わせて、個人に合わせた洞察や占いを提供しました。"
+      }
+    }
+  }
+}
