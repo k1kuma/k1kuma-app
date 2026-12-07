@@ -40,6 +40,15 @@
       "STORAGE": "No se ha podido guardar ni restaurar el historial del chat en este dispositivo."
     }
   },
+  "home": {
+    "eyebrow": "Disponible para oportunidades de ingeniería de software sénior",
+    "title": "Creo productos que hacen útiles los datos complejos.",
+    "intro": "Soy Matt Kikuchi, ingeniero full-stack sénior radicado en Toronto, con más de 13 años creando software orientado al cliente para tecnología financiera, seguros, viajes, banca y pagos.",
+    "primaryCta": "Explorar casos de estudio", "secondaryCta": "Sobre mí y contacto",
+    "stats": { "experience": { "value": "13+", "label": "años creando software" }, "growth": { "value": "2.000+", "label": "usuarios nuevos por semana" }, "migration": { "value": "50.000+", "label": "usuarios migrados" }, "testing": { "value": "0 → 60%", "label": "cobertura de pruebas de componentes" } },
+    "strengths": { "kicker": "Cómo trabajo", "title": "Pensamiento de producto, profundidad técnica y ejecución.", "product": { "title": "Entrega orientada al producto", "description": "Convierto requisitos complejos en experiencias de cliente útiles y medibles." }, "systems": { "title": "Responsabilidad integral", "description": "Trabajo en interfaces, API, infraestructura en la nube y las prácticas de calidad que las conectan." }, "leadership": { "title": "Liderazgo de ingeniería", "description": "Ayudo a los equipos a entregar con más confianza mediante estándares pragmáticos, mentoría y herramientas modernas." } },
+    "chat": { "kicker": "Pregunta al asistente", "title": "¿Quieres los detalles? Pregunta sobre mi trabajo.", "description": "Usa el asistente para explorar mi experiencia, tecnologías, proyectos y trayectoria profesional." }
+  },
   "about": {
     "title": "Sobre mí",
     "journey": "Mi trayectoria",
@@ -98,6 +107,8 @@
   "portfolio": {
     "title": "Portafolio",
     "intro": "Proyectos y logros destacados de mis más de 13 años en ingeniería de software, desde plataformas de tecnología financiera hasta iniciativas de adopción de IA.",
+    "caseStudiesTitle": "Casos de estudio seleccionados",
+    "caseStudy": { "challenge": "Desafío", "approach": "Enfoque", "outcome": "Resultado", "viewLive": "Ver proyecto en producción" },
     "status": {
       "live": "En producción",
       "inProgress": "En curso",
@@ -137,6 +148,10 @@
         "title": "Tiger Den Labs",
         "description": "Desarrollé una aplicación de astrología china y occidental que combina sistemas astrológicos tradicionales y modernos para ofrecer lecturas y perspectivas personalizadas."
       }
+    },
+    "caseStudies": {
+      "investmentResearch": { "title": "Experiencia de investigación de inversiones", "summary": "Una funcionalidad para comparar fondos cotizados en bolsa en paralelo.", "challenge": "Los inversores necesitaban evaluar varios fondos sin cambiar entre vistas fragmentadas.", "approach": "Lideré el desarrollo de una experiencia de comparación con React y TypeScript, respaldada por servicios de datos e infraestructura de AWS.", "outcome": "La funcionalidad atrajo más de 2.000 usuarios nuevos por semana." },
+      "raccoonMuseum": { "title": "Museo City Slickin' Raccoons", "summary": "Un museo público que se actualiza automáticamente sobre la historia, los marcadores en directo y el análisis de una liga de fútbol fantasy.", "challenge": "Convertir años de datos de la liga en una experiencia que la gente pudiera explorar, compartir y volver a visitar.", "approach": "Creé una canalización de datos que incorpora datos de Yahoo Fantasy en SQLite, calcula estadísticas originales y publica un sitio Astro rápido con visualizaciones interactivas.", "outcome": "Un sitio en producción con exhibiciones compartibles, archivos de temporada y actualizaciones semanales." }
     }
   }
 }

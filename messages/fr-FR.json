@@ -40,6 +40,22 @@
       "STORAGE": "L'historique de la conversation n'a pas pu être enregistré ou restauré sur cet appareil."
     }
   },
+  "home": {
+    "eyebrow": "Disponible pour des postes de senior software engineer",
+    "title": "Je conçois des produits qui rendent les données complexes utiles.",
+    "intro": "Je suis Matt Kikuchi, senior full-stack engineer basé à Toronto, avec plus de 13 ans d’expérience dans la livraison de logiciels orientés client pour la fintech, l’assurance, le voyage, la banque et les paiements.",
+    "primaryCta": "Voir les études de cas",
+    "secondaryCta": "À propos et contact",
+    "stats": { "experience": { "value": "13+", "label": "ans à créer des logiciels" }, "growth": { "value": "2 000+", "label": "nouveaux utilisateurs par semaine" }, "migration": { "value": "50 000+", "label": "utilisateurs migrés" }, "testing": { "value": "0 → 60%", "label": "de couverture de tests des composants" } },
+    "strengths": {
+      "kicker": "Ma façon de travailler",
+      "title": "Sens du produit, profondeur technique et sens des responsabilités.",
+      "product": { "title": "Une approche produit", "description": "Je transforme des exigences complexes en expériences client utiles et mesurables." },
+      "systems": { "title": "Responsabilité de bout en bout", "description": "J’interviens sur les interfaces, les API, l’infrastructure cloud et les pratiques qualité qui les relient." },
+      "leadership": { "title": "Leadership d’ingénierie", "description": "J’aide les équipes à livrer avec davantage de confiance grâce à des standards pragmatiques, au mentorat et à des outils modernes." }
+    },
+    "chat": { "kicker": "Interroger l’assistant", "title": "Vous voulez les détails ? Parlez-moi de mon travail.", "description": "Utilisez l’assistant pour découvrir mon expérience, mes technologies, mes projets et mon parcours professionnel." }
+  },
   "about": {
     "title": "À propos",
     "journey": "Mon parcours",
@@ -98,6 +114,8 @@
   "portfolio": {
     "title": "Portfolio",
     "intro": "Projets et réalisations clés de mes plus de 13 ans dans l'ingénierie logicielle, des plateformes fintech aux initiatives d'adoption de l'IA.",
+    "caseStudiesTitle": "Études de cas sélectionnées",
+    "caseStudy": { "challenge": "Défi", "approach": "Approche", "outcome": "Résultat", "viewLive": "Voir le projet en ligne" },
     "status": {
       "live": "En ligne",
       "inProgress": "En cours",
@@ -137,6 +155,10 @@
         "title": "Tiger Den Labs",
         "description": "Développement d'une application d'astrologie chinoise et occidentale réunissant des systèmes astrologiques traditionnels et modernes pour proposer des analyses et des lectures personnalisées."
       }
+    },
+    "caseStudies": {
+      "investmentResearch": { "title": "Expérience de recherche en investissement", "summary": "Une fonctionnalité de comparaison de fonds négociés en bourse côte à côte.", "challenge": "Les investisseurs devaient pouvoir évaluer plusieurs fonds sans naviguer entre des vues fragmentées.", "approach": "J’ai dirigé le développement d’une expérience de comparaison en React et TypeScript, soutenue par des services de données et une infrastructure AWS.", "outcome": "La fonctionnalité a attiré plus de 2 000 nouveaux utilisateurs par semaine." },
+      "raccoonMuseum": { "title": "Musée City Slickin' Raccoons", "summary": "Un musée public et autoactualisé consacré à l’historique, aux scores en direct et aux analyses d’une ligue de football fantasy.", "challenge": "Transformer des années de données de ligue en une expérience que les membres pouvaient explorer, partager et revisiter.", "approach": "J’ai créé un pipeline qui importe les données Yahoo Fantasy dans SQLite, calcule des statistiques originales et publie un site Astro rapide avec des visualisations interactives.", "outcome": "Un site en ligne avec des expositions partageables, des archives par saison et des mises à jour hebdomadaires." }
     }
   }
 }

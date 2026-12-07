@@ -40,6 +40,15 @@
       "STORAGE": "无法在此设备上保存或恢复聊天记录。"
     }
   },
+  "home": {
+    "eyebrow": "正在寻找高级软件工程机会",
+    "title": "我构建让复杂数据发挥价值的产品。",
+    "intro": "我是 Matt Kikuchi，一名常驻多伦多的高级全栈工程师，在金融科技、保险、旅游、银行和支付领域拥有 13 年以上交付面向客户软件的经验。",
+    "primaryCta": "查看案例研究", "secondaryCta": "关于我和联系我",
+    "stats": { "experience": { "value": "13+", "label": "年软件开发经验" }, "growth": { "value": "2,000+", "label": "每周新增用户" }, "migration": { "value": "50,000+", "label": "已迁移用户" }, "testing": { "value": "0 → 60%", "label": "组件测试覆盖率" } },
+    "strengths": { "kicker": "我的工作方式", "title": "产品思维、技术深度和执行力。", "product": { "title": "以产品为导向的交付", "description": "我将复杂需求转化为实用且可衡量的客户体验。" }, "systems": { "title": "端到端负责", "description": "我负责界面、API、云基础设施以及将它们连接起来的质量实践。" }, "leadership": { "title": "工程领导力", "description": "通过务实标准、指导和现代工具，我帮助团队更有信心地交付成果。" } },
+    "chat": { "kicker": "询问助手", "title": "想了解细节？请问问我的工作。", "description": "使用助手了解我的经验、技术、项目和职业背景。" }
+  },
   "about": {
     "title": "关于",
     "journey": "职业历程",
@@ -98,6 +107,8 @@
   "portfolio": {
     "title": "作品集",
     "intro": "我在软件工程领域 13 年以上的主要项目与成就，涵盖金融科技平台和 AI 应用推广等方面。",
+    "caseStudiesTitle": "精选案例研究",
+    "caseStudy": { "challenge": "挑战", "approach": "方法", "outcome": "成果", "viewLive": "查看线上项目" },
     "status": {
       "live": "已上线",
       "inProgress": "进行中",
@@ -137,6 +148,10 @@
         "title": "Tiger Den Labs",
         "description": "开发融合中国与西方占星术的应用，将传统和现代占星体系结合起来，提供个性化解读与分析。"
       }
+    },
+    "caseStudies": {
+      "investmentResearch": { "title": "投资研究体验", "summary": "一项用于并排比较交易型开放式指数基金的产品功能。", "challenge": "投资者需要在不切换于零散视图之间的情况下评估多只基金。", "approach": "我主导开发了基于 React 和 TypeScript 的比较体验，并由数据服务和 AWS 基础设施提供支持。", "outcome": "该功能每周吸引 2,000 多名新用户。" },
+      "raccoonMuseum": { "title": "City Slickin' Raccoons 博物馆", "summary": "一个自动更新的公开博物馆，展示梦幻橄榄球联盟的历史、实时比分和分析。", "challenge": "将多年的联盟数据转化为人们可以探索、分享和重访的体验。", "approach": "我构建了一个数据管道，将 Yahoo Fantasy 数据导入 SQLite，计算原创统计数据，并发布带有交互式可视化的快速 Astro 网站。", "outcome": "一个提供可分享展览、赛季档案和每周更新的线上网站。" }
     }
   }
 }

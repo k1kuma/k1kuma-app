@@ -40,6 +40,31 @@
       "STORAGE": "Chat history could not be saved or restored on this device."
     }
   },
+  "home": {
+    "eyebrow": "Available for senior software engineering opportunities",
+    "title": "I build products that make complex data useful.",
+    "intro": "I'm Matt Kikuchi, a Toronto-based senior full-stack engineer with 13+ years of experience shipping customer-facing software across fintech, insurance, travel, banking, and payments.",
+    "primaryCta": "Explore case studies",
+    "secondaryCta": "About & contact",
+    "stats": {
+      "experience": { "value": "13+", "label": "years building software" },
+      "growth": { "value": "2,000+", "label": "new users per week" },
+      "migration": { "value": "50,000+", "label": "users migrated" },
+      "testing": { "value": "0 → 60%", "label": "component test coverage" }
+    },
+    "strengths": {
+      "kicker": "How I work",
+      "title": "Product thinking, technical depth, and follow-through.",
+      "product": { "title": "Product-minded delivery", "description": "I turn complex requirements into useful, measurable customer experiences." },
+      "systems": { "title": "End-to-end ownership", "description": "I work across interfaces, APIs, cloud infrastructure, and the quality practices that connect them." },
+      "leadership": { "title": "Engineering leadership", "description": "I help teams ship with more confidence through pragmatic standards, mentoring, and modern tooling." }
+    },
+    "chat": {
+      "kicker": "Ask the assistant",
+      "title": "Want the details? Ask about my work.",
+      "description": "Use the assistant to explore my experience, technologies, projects, and professional background."
+    }
+  },
   "about": {
     "title": "About",
     "journey": "The Journey",
@@ -98,6 +123,13 @@
   "portfolio": {
     "title": "Portfolio",
     "intro": "Key projects and achievements from my 13+ years in software engineering—from FinTech platforms to AI adoption initiatives.",
+    "caseStudiesTitle": "Selected case studies",
+    "caseStudy": {
+      "challenge": "Challenge",
+      "approach": "Approach",
+      "outcome": "Outcome",
+      "viewLive": "View live project"
+    },
     "status": {
       "live": "Live",
       "inProgress": "In Progress",
@@ -136,6 +168,22 @@
       "tigerDen": {
         "title": "Tiger Den Labs",
         "description": "Developed a Chinese and Western astrology application combining traditional and modern astrological systems for personalized insights and readings."
+      }
+    },
+    "caseStudies": {
+      "investmentResearch": {
+        "title": "Investment Research Experience",
+        "summary": "A product feature for comparing exchange-traded funds side by side.",
+        "challenge": "Investors needed to evaluate multiple funds without switching between fragmented views.",
+        "approach": "Led development of a React and TypeScript comparison experience backed by data services and AWS infrastructure.",
+        "outcome": "The feature attracted more than 2,000 new users per week."
+      },
+      "raccoonMuseum": {
+        "title": "City Slickin' Raccoons Museum",
+        "summary": "A public, self-updating museum for a fantasy-football league's history, live scores, and analysis.",
+        "challenge": "Turn years of league data into an experience people could explore, share, and revisit.",
+        "approach": "Built a data pipeline that ingests Yahoo Fantasy data into SQLite, calculates original statistics, and publishes a fast Astro site with interactive visualizations.",
+        "outcome": "A live site with shareable exhibits, seasonal archives, and weekly updates."
       }
     }
   }
