@@ -66,11 +66,13 @@
     },
     "featured": {
       "wrapped": {
-        "kicker": "Seasonal feature · through March 2027",
-        "title": "2026 in code",
+        "kicker": "Seasonal feature",
+        "title": "2026 year in review",
         "description": "A year of public builds, experiments, and steady progress—from data-rich side projects to the tools behind this site.",
         "cta": "Visit GitHub",
-        "note": "Public GitHub snapshot. Commit totals reflect public activity only; private work is intentionally excluded.",
+        "privateLabel": "Beyond public repositories",
+        "privateContributions": "restricted contributions in 2026",
+        "note": "GitHub snapshot: public commits and restricted contributions are separate measures. Restricted activity includes private and other inaccessible repositories; no repository details are shown.",
         "stats": {
           "commits": "public commits in 2026",
           "repositories": "public repositories",

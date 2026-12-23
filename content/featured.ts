@@ -6,6 +6,8 @@ export const wrappedStats = [
 
 export const wrappedTechnologies = ['TypeScript', 'React', 'Next.js', 'Python', 'Astro'] as const
 
+export const restrictedContributions = '895'
+
 const wrappedEnd = new Date('2027-04-01T00:00:00-04:00')
 
 export function isWrappedFeatureActive(now = new Date()) {

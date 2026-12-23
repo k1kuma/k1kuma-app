@@ -49,7 +49,7 @@
     "strengths": { "kicker": "我的工作方式", "title": "產品思維、技術深度和執行力。", "product": { "title": "以產品為本的交付", "description": "我把複雜要求轉化為實用且可量度的客戶體驗。" }, "systems": { "title": "端到端負責", "description": "我負責介面、API、雲端基礎設施，以及把它們連接起來的品質實務。" }, "leadership": { "title": "工程領導力", "description": "透過務實標準、指導和現代工具，我協助團隊更有信心地交付成果。" } },
     "chat": { "kicker": "詢問助理", "title": "想知道細節？請問問我的工作。", "description": "使用助理了解我的經驗、技術、項目和職業背景。" },
     "featured": {
-      "wrapped": { "kicker": "限時功能 · 至 2027 年 3 月", "title": "2026 年的程式碼", "description": "由數據豐富的個人項目到支援本站的工具，這是一年公開建立、實驗和穩步進展的回顧。", "cta": "瀏覽 GitHub", "note": "GitHub 公開快照。提交總數只反映公開活動；私有工作已特意排除。", "stats": { "commits": "2026 年公開提交", "repositories": "公開儲存庫", "liveProjects": "展示中的線上項目" } },
+      "wrapped": { "kicker": "季節精選", "title": "2026 年度回顧", "description": "由數據豐富的個人項目到支援本站的工具，這是一年公開建立、實驗和穩步進展的回顧。", "cta": "瀏覽 GitHub", "privateLabel": "公開儲存庫以外", "privateContributions": "2026 年受限貢獻", "note": "GitHub 數據快照：公開提交和受限貢獻是不同的統計指標，不會顯示私人儲存庫詳情。", "stats": { "commits": "2026 年公開提交", "repositories": "公開儲存庫", "liveProjects": "展示中的線上項目" } },
       "work": { "kicker": "精選作品", "title": "以已交付的工作證明自己。", "description": "探索精選作品，了解我如何處理產品問題、技術系統和持久的客戶體驗。", "cta": "查看案例研究" }
     }
   },

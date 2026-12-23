@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { getTranslations } from 'next-intl/server'
 import { FaGithub } from 'react-icons/fa'
-import { isWrappedFeatureActive, wrappedStats, wrappedTechnologies } from '@/content/featured'
+import { isWrappedFeatureActive, restrictedContributions, wrappedStats, wrappedTechnologies } from '@/content/featured'
 
 export const generateMetadata = pageMetadata('/')
 export const revalidate = 3600
@@ -103,6 +103,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </div>
               ))}
             </div>
+          </div>
+          <div className="mt-6 rounded-lg border border-terminal-cyan/25 bg-terminal-bg/60 px-5 py-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-terminal-cyan">{t('featured.wrapped.privateLabel')}</p>
+            <p className="mt-2 text-2xl font-bold text-terminal-yellow">{restrictedContributions} <span className="text-sm font-normal text-terminal-text/75">{t('featured.wrapped.privateContributions')}</span></p>
           </div>
           <p className="mt-7 text-xs text-terminal-text/45">{t('featured.wrapped.note')}</p>
         </section>
