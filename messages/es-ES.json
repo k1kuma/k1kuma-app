@@ -47,7 +47,11 @@
     "primaryCta": "Explorar casos de estudio", "secondaryCta": "Sobre mí y contacto",
     "stats": { "experience": { "value": "13+", "label": "años creando software" }, "growth": { "value": "2.000+", "label": "usuarios nuevos por semana" }, "migration": { "value": "50.000+", "label": "usuarios migrados" }, "testing": { "value": "0 → 60%", "label": "cobertura de pruebas de componentes" } },
     "strengths": { "kicker": "Cómo trabajo", "title": "Pensamiento de producto, profundidad técnica y ejecución.", "product": { "title": "Entrega orientada al producto", "description": "Convierto requisitos complejos en experiencias de cliente útiles y medibles." }, "systems": { "title": "Responsabilidad integral", "description": "Trabajo en interfaces, API, infraestructura en la nube y las prácticas de calidad que las conectan." }, "leadership": { "title": "Liderazgo de ingeniería", "description": "Ayudo a los equipos a entregar con más confianza mediante estándares pragmáticos, mentoría y herramientas modernas." } },
-    "chat": { "kicker": "Pregunta al asistente", "title": "¿Quieres los detalles? Pregunta sobre mi trabajo.", "description": "Usa el asistente para explorar mi experiencia, tecnologías, proyectos y trayectoria profesional." }
+    "chat": { "kicker": "Pregunta al asistente", "title": "¿Quieres los detalles? Pregunta sobre mi trabajo.", "description": "Usa el asistente para explorar mi experiencia, tecnologías, proyectos y trayectoria profesional." },
+    "featured": {
+      "wrapped": { "kicker": "Función de temporada · hasta marzo de 2027", "title": "2026 en código", "description": "Un año de proyectos públicos, experimentos y progreso constante, desde proyectos personales ricos en datos hasta las herramientas de este sitio.", "cta": "Visitar GitHub", "note": "Resumen público de GitHub. Los commits reflejan solo actividad pública; el trabajo privado se excluye intencionalmente.", "stats": { "commits": "commits públicos en 2026", "repositories": "repositorios públicos", "liveProjects": "proyectos en producción destacados" } },
+      "work": { "kicker": "Trabajo destacado", "title": "Prueba a través del trabajo entregado.", "description": "Explora trabajo seleccionado que muestra cómo abordo problemas de producto, sistemas técnicos y experiencias de cliente duraderas.", "cta": "Explorar casos de estudio" }
+    }
   },
   "about": {
     "title": "Sobre mí",

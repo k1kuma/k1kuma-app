@@ -47,7 +47,11 @@
     "primaryCta": "查看案例研究", "secondaryCta": "关于我和联系我",
     "stats": { "experience": { "value": "13+", "label": "年软件开发经验" }, "growth": { "value": "2,000+", "label": "每周新增用户" }, "migration": { "value": "50,000+", "label": "已迁移用户" }, "testing": { "value": "0 → 60%", "label": "组件测试覆盖率" } },
     "strengths": { "kicker": "我的工作方式", "title": "产品思维、技术深度和执行力。", "product": { "title": "以产品为导向的交付", "description": "我将复杂需求转化为实用且可衡量的客户体验。" }, "systems": { "title": "端到端负责", "description": "我负责界面、API、云基础设施以及将它们连接起来的质量实践。" }, "leadership": { "title": "工程领导力", "description": "通过务实标准、指导和现代工具，我帮助团队更有信心地交付成果。" } },
-    "chat": { "kicker": "询问助手", "title": "想了解细节？请问问我的工作。", "description": "使用助手了解我的经验、技术、项目和职业背景。" }
+    "chat": { "kicker": "询问助手", "title": "想了解细节？请问问我的工作。", "description": "使用助手了解我的经验、技术、项目和职业背景。" },
+    "featured": {
+      "wrapped": { "kicker": "限时功能 · 截至 2027 年 3 月", "title": "2026 年的代码", "description": "从数据丰富的个人项目到支撑本站的工具，这是公开构建、实验和稳步进展的一年。", "cta": "访问 GitHub", "note": "GitHub 公开快照。提交总数仅反映公开活动；私有工作被有意排除。", "stats": { "commits": "2026 年公开提交", "repositories": "公开仓库", "liveProjects": "展示中的线上项目" } },
+      "work": { "kicker": "精选作品", "title": "用已交付的工作证明自己。", "description": "探索精选作品，了解我如何处理产品问题、技术系统和持久的客户体验。", "cta": "查看案例研究" }
+    }
   },
   "about": {
     "title": "关于",

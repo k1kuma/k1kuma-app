@@ -5,8 +5,11 @@ import { isLocale } from '@/i18n/locales'
 import { notFound } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { getTranslations } from 'next-intl/server'
+import { FaGithub } from 'react-icons/fa'
+import { isWrappedFeatureActive, wrappedStats, wrappedTechnologies } from '@/content/featured'
 
 export const generateMetadata = pageMetadata('/')
+export const revalidate = 3600
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -15,6 +18,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('home')
   const stats = ['experience', 'growth', 'migration', 'testing'] as const
   const strengths = ['product', 'systems', 'leadership'] as const
+  const showWrapped = isWrappedFeatureActive()
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-20">
@@ -69,6 +73,49 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </div>
       </section>
+
+      {showWrapped ? (
+        <section className="mt-20 overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.wrapped.kicker')}</p>
+              <h2 className="mt-2 text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
+              <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {wrappedTechnologies.map(technology => (
+                  <span key={technology} className="rounded-full border border-terminal-cyan/30 bg-terminal-bg/40 px-3 py-1 text-xs text-terminal-cyan">{technology}</span>
+                ))}
+              </div>
+              <a
+                href="https://github.com/k1kuma"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-terminal-green transition-colors hover:text-terminal-cyan"
+              >
+                <FaGithub className="h-4 w-4" /> {t('featured.wrapped.cta')} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div className="grid w-full grid-cols-3 gap-3 lg:max-w-md">
+              {wrappedStats.map(stat => (
+                <div key={stat.id} className="rounded-lg border border-terminal-green/25 bg-terminal-bg/70 p-4 text-center">
+                  <p className="text-2xl font-bold text-terminal-yellow sm:text-3xl">{stat.value}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-terminal-text/65">{t(`featured.wrapped.stats.${stat.id}`)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-7 text-xs text-terminal-text/45">{t('featured.wrapped.note')}</p>
+        </section>
+      ) : (
+        <section className="mt-20 rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.work.kicker')}</p>
+          <h2 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-terminal-text/75">{t('featured.work.description')}</p>
+          <Link href="/portfolio" className="mt-6 inline-flex rounded border border-terminal-green/60 bg-terminal-green/10 px-5 py-3 text-sm font-semibold text-terminal-green transition-colors hover:bg-terminal-green/20">
+            {t('featured.work.cta')} <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      )}
 
       <section className="mt-20">
         <div className="mb-7 max-w-2xl">

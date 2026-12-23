@@ -63,6 +63,26 @@
       "kicker": "Ask the assistant",
       "title": "Want the details? Ask about my work.",
       "description": "Use the assistant to explore my experience, technologies, projects, and professional background."
+    },
+    "featured": {
+      "wrapped": {
+        "kicker": "Seasonal feature · through March 2027",
+        "title": "2026 in code",
+        "description": "A year of public builds, experiments, and steady progress—from data-rich side projects to the tools behind this site.",
+        "cta": "Visit GitHub",
+        "note": "Public GitHub snapshot. Commit totals reflect public activity only; private work is intentionally excluded.",
+        "stats": {
+          "commits": "public commits in 2026",
+          "repositories": "public repositories",
+          "liveProjects": "live projects featured"
+        }
+      },
+      "work": {
+        "kicker": "Featured work",
+        "title": "Proof through shipped work.",
+        "description": "Explore selected work that shows how I approach product problems, technical systems, and durable customer experiences.",
+        "cta": "Explore case studies"
+      }
     }
   },
   "about": {
