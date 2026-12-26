@@ -43,7 +43,7 @@ export default async function RootLayout({
   setRequestLocale(locale)
   return (
     <html lang={locale} dir="ltr" className={jetbrainsMono.variable}>
-      <body className="bg-terminal-bg text-terminal-text font-mono antialiased">
+      <body className="bg-terminal-bg text-terminal-text font-sans antialiased">
         <NextIntlClientProvider>
           <TopBar />
           <main>{children}</main>

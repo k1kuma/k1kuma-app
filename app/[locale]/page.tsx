@@ -21,15 +21,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const showWrapped = isWrappedFeatureActive()
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-20">
-      <section className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
+      <section className="mx-auto max-w-4xl pb-20">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
+          <p className="mb-4 text-sm font-medium text-terminal-cyan">✳ &nbsp; k1kuma</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-terminal-text sm:text-5xl">{t('chat.title')}</h1>
+          <p className="mt-4 text-base leading-relaxed text-terminal-text/65">{t('chat.description')}</p>
+        </div>
+        <ChatInterface />
+      </section>
+      <section className="grid items-center gap-12 border-t border-terminal-green/15 pt-20 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <p className="mb-5 inline-flex rounded-full border border-terminal-cyan/30 bg-terminal-cyan/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-terminal-cyan">
             {t('eyebrow')}
           </p>
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight text-terminal-green sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-3xl text-4xl font-bold leading-tight text-terminal-green sm:text-5xl lg:text-6xl">
             {t('title')}
-          </h1>
+          </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-terminal-text/80 sm:text-lg">
             {t('intro')}
           </p>
@@ -121,16 +129,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
-      <section className="mt-20">
-        <div className="mb-7 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('chat.kicker')}</p>
-          <h2 className="mt-2 text-2xl font-bold text-terminal-text sm:text-3xl">{t('chat.title')}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-terminal-text/70">{t('chat.description')}</p>
-        </div>
-        <div className="w-full">
-        <ChatInterface />
-        </div>
-      </section>
     </div>
   )
 }

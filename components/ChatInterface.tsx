@@ -130,7 +130,7 @@ export default function ChatInterface() {
   }
 
   useEffect(() => {
-    scrollToBottom()
+    if (messages.length > 1) scrollToBottom()
   }, [messages])
 
   // Save messages to localStorage whenever they change
@@ -260,11 +260,11 @@ export default function ChatInterface() {
     : 'text-terminal-text/40'
 
   return (
-    <div className="flex flex-col h-[600px] border border-terminal-green/30 rounded-lg bg-terminal-bg/50 backdrop-blur-sm shadow-2xl">
+    <div className="flex min-h-[420px] h-[min(600px,70vh)] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#252420] shadow-[0_24px_80px_rgba(0,0,0,0.2)]">
       {storageError && <p role="alert" className="px-4 py-2 text-xs text-terminal-yellow">{t('errors.STORAGE')}</p>}
       {/* Header with Clear Button */}
       {messages.length > 1 && (
-        <div className="border-b border-terminal-green/20 px-4 py-2 flex justify-between items-center">
+        <div className="border-b border-white/10 px-5 py-3 flex justify-between items-center">
           <span className="text-xs text-terminal-text/50">
             {t('messageCount', { count: conversationMessages(messages).length })}
           </span>
@@ -279,7 +279,7 @@ export default function ChatInterface() {
       )}
 
       {/* Chat Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5 scrollbar-thin" aria-live="polite">
         <AnimatePresence initial={false}>
           {messages.map((message, index) => (
             <motion.div
@@ -290,16 +290,16 @@ export default function ChatInterface() {
               className={`flex ${message.kind === 'conversation' && message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[85%] md:max-w-[75%] rounded-lg px-4 py-3 ${
+                className={`max-w-[90%] md:max-w-[80%] rounded-2xl px-4 py-3 ${
                   message.kind === 'conversation' && message.role === 'user'
-                    ? 'bg-terminal-green/20 text-terminal-text border border-terminal-green/30'
+                    ? 'bg-[#41403b] text-terminal-text'
                     : message.kind === 'error'
                     ? 'bg-red-900/20 text-terminal-text border border-red-500/30'
-                    : 'bg-terminal-bg border border-terminal-cyan/20 text-terminal-text'
+                    : 'bg-transparent text-terminal-text'
                 }`}
               >
                 {(message.kind === 'greeting' || (message.kind === 'conversation' && message.role === 'assistant')) && (
-                  <span className="text-terminal-cyan text-xs font-bold">k1kuma-bot:</span>
+                  <span className="text-terminal-cyan text-xs font-semibold">✳ &nbsp; k1kuma</span>
                 )}
                 {message.kind === 'error' && (
                   <span className="text-red-400 text-xs font-bold">{t('error')}</span>
@@ -352,7 +352,7 @@ export default function ChatInterface() {
                 key={index}
                 onClick={(e) => handleSubmit(e, question)}
                 disabled={isLoading}
-                className="text-xs px-3 py-1.5 rounded border border-terminal-green/30 text-terminal-green/80 hover:bg-terminal-green/10 hover:text-terminal-green transition-colors"
+                className="text-left text-xs px-3 py-2 rounded-full border border-white/15 text-terminal-text/75 hover:bg-white/5 hover:text-terminal-text transition-colors"
               >
                 {question}
               </button>
@@ -362,7 +362,7 @@ export default function ChatInterface() {
       )}
 
       {/* Input Form */}
-      <form onSubmit={handleSubmit} className="border-t border-terminal-green/20 p-4">
+      <form onSubmit={handleSubmit} className="p-4 pt-2">
         {/* Validation error message */}
         {validationCount !== null && (
           <div className="mb-2 text-xs text-red-400 bg-red-900/20 border border-red-500/30 rounded px-3 py-1.5">
@@ -370,8 +370,7 @@ export default function ChatInterface() {
           </div>
         )}
 
-        <div className="flex items-center space-x-2">
-          <span className="text-terminal-green text-sm shrink-0">❯</span>
+        <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-[#32312d] px-4 py-3 focus-within:border-terminal-cyan/60">
           <input
             ref={inputRef}
             type="text"
@@ -380,13 +379,12 @@ export default function ChatInterface() {
             placeholder={t('placeholder')}
             aria-label={t('inputLabel')}
             disabled={isLoading}
-            className="flex-1 min-w-0 bg-transparent border-none outline-none text-terminal-text placeholder-terminal-text/30 text-sm disabled:opacity-50"
-            autoFocus
+            className="flex-1 min-w-0 bg-transparent border-none outline-none text-terminal-text placeholder-terminal-text/45 text-sm disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={isLoading || !input.trim() || isOverLimit}
-            className="px-4 py-2 bg-terminal-green/20 text-terminal-green rounded border border-terminal-green/30 hover:bg-terminal-green/30 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm font-medium"
+            className="rounded-xl bg-terminal-cyan px-4 py-2 text-sm font-semibold text-[#26221f] transition-colors hover:bg-terminal-green disabled:opacity-35 disabled:cursor-not-allowed"
           >
             {t('send')}
           </button>
