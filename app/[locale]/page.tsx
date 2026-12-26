@@ -26,8 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section className="overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.wrapped.kicker')}</p>
-              <h2 className="mt-2 text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
+              <h2 className="text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
               <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {wrappedTechnologies.map(technology => (
