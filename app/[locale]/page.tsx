@@ -32,9 +32,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
       <section className="grid items-center gap-12 border-t border-terminal-green/15 pt-20 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <p className="mb-5 inline-flex rounded-full border border-terminal-cyan/30 bg-terminal-cyan/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-terminal-cyan">
-            {t('eyebrow')}
-          </p>
           <h2 className="max-w-3xl text-4xl font-bold leading-tight text-terminal-green sm:text-5xl lg:text-6xl">
             {t('title')}
           </h2>
