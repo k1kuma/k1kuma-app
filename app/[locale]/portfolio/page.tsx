@@ -26,7 +26,7 @@ export default async function Portfolio({ params }: { params: Promise<{ locale: 
         <div className="h-0.5 w-24 bg-terminal-green/50 mt-4" />
       </div>
       <section className="mb-16">
-        <h2 className="mb-6 text-xl font-bold text-terminal-cyan">// {t('caseStudiesTitle')}</h2>
+        <h2 className="mb-6 text-xl font-bold text-terminal-cyan">{t('caseStudiesTitle')}</h2>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {caseStudies.map(project => (
           <article key={project.id} className="border border-terminal-green/30 rounded-lg p-6 bg-terminal-bg/50 hover:bg-terminal-bg/70 transition-all hover:border-terminal-green/50 group">

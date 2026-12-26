@@ -59,7 +59,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       ) : (
         <section className="rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.work.kicker')}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">{t('featured.work.kicker')}</p>
           <h2 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-terminal-text/75">{t('featured.work.description')}</p>
           <Link href="/portfolio" className="mt-6 inline-flex rounded border border-terminal-green/60 bg-terminal-green/10 px-5 py-3 text-sm font-semibold text-terminal-green transition-colors hover:bg-terminal-green/20">
@@ -112,7 +112,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <section className="mt-20">
         <div className="mb-7">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('strengths.kicker')}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">{t('strengths.kicker')}</p>
           <h2 className="mt-2 text-2xl font-bold text-terminal-text sm:text-3xl">{t('strengths.title')}</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">

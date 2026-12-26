@@ -45,14 +45,14 @@ export default async function About({ params }: { params: Promise<{ locale: stri
       </div>
       <section className="mb-16 space-y-6">
         <div className="border border-terminal-green/30 rounded-lg p-6 bg-terminal-bg/50">
-          <h2 className="text-terminal-cyan text-xl font-bold mb-4">// {t('journey')}</h2>
+          <h2 className="text-terminal-cyan text-xl font-bold mb-4">{t('journey')}</h2>
           <div className="space-y-4 text-terminal-text/90 leading-relaxed">
             {(['gaming', 'baseball', 'education', 'current'] as const).map(key => <p key={key}>{t.rich(`story.${key}`, rich)}</p>)}
           </div>
         </div>
       </section>
       <section className="mb-16">
-        <h2 className="text-terminal-cyan text-xl font-bold mb-6">// {t('experience')}</h2>
+        <h2 className="text-terminal-cyan text-xl font-bold mb-6">{t('experience')}</h2>
         <div className="space-y-4">
           {experienceDetails.map((details, index) => {
             const experience = profile.experience.find(item => item.company === details.company)
@@ -73,7 +73,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
       <section className="mb-16">
-        <h2 className="text-terminal-cyan text-xl font-bold mb-6">// {t('skills')}</h2>
+        <h2 className="text-terminal-cyan text-xl font-bold mb-6">{t('skills')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {skills.map(group => (
             <div key={group.title} className="border border-terminal-green/30 rounded-lg p-4 bg-terminal-bg/30">
@@ -86,7 +86,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
       <section className="mb-16">
-        <h2 className="text-terminal-cyan text-xl font-bold mb-6">// {t('interests')}</h2>
+        <h2 className="text-terminal-cyan text-xl font-bold mb-6">{t('interests')}</h2>
         <div className="border border-terminal-green/30 rounded-lg p-6 bg-terminal-bg/50">
           <p className="text-terminal-text/80 text-sm leading-relaxed">{t.rich('interestsText', rich)}</p>
         </div>
