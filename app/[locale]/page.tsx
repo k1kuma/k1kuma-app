@@ -22,7 +22,54 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
-      <section className="mx-auto max-w-4xl pb-20">
+      {showWrapped ? (
+        <section className="overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.wrapped.kicker')}</p>
+              <h2 className="mt-2 text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
+              <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {wrappedTechnologies.map(technology => (
+                  <span key={technology} className="rounded-full border border-terminal-cyan/30 bg-terminal-bg/40 px-3 py-1 text-xs text-terminal-cyan">{technology}</span>
+                ))}
+              </div>
+              <a
+                href="https://github.com/k1kuma"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-terminal-green transition-colors hover:text-terminal-cyan"
+              >
+                <FaGithub className="h-4 w-4" /> {t('featured.wrapped.cta')} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div className="grid w-full grid-cols-3 gap-3 lg:max-w-md">
+              {wrappedStats.map(stat => (
+                <div key={stat.id} className="rounded-lg border border-terminal-green/25 bg-terminal-bg/70 p-4 text-center">
+                  <p className="text-2xl font-bold text-terminal-yellow sm:text-3xl">{stat.value}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-terminal-text/65">{t(`featured.wrapped.stats.${stat.id}`)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-6 rounded-lg border border-terminal-cyan/25 bg-terminal-bg/60 px-5 py-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-terminal-cyan">{t('featured.wrapped.privateLabel')}</p>
+            <p className="mt-2 text-2xl font-bold text-terminal-yellow">{restrictedContributions} <span className="text-sm font-normal text-terminal-text/75">{t('featured.wrapped.privateContributions')}</span></p>
+          </div>
+          <p className="mt-7 text-xs text-terminal-text/45">{t('featured.wrapped.note')}</p>
+        </section>
+      ) : (
+        <section className="rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.work.kicker')}</p>
+          <h2 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-terminal-text/75">{t('featured.work.description')}</p>
+          <Link href="/portfolio" className="mt-6 inline-flex rounded border border-terminal-green/60 bg-terminal-green/10 px-5 py-3 text-sm font-semibold text-terminal-green transition-colors hover:bg-terminal-green/20">
+            {t('featured.work.cta')} <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-4xl py-20">
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <p className="mb-4 text-sm font-medium text-terminal-cyan">k1kuma</p>
           <h1 className="text-3xl font-semibold tracking-tight text-terminal-text sm:text-5xl">{t('chat.title')}</h1>
@@ -79,52 +126,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {showWrapped ? (
-        <section className="mt-20 overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.wrapped.kicker')}</p>
-              <h2 className="mt-2 text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
-              <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {wrappedTechnologies.map(technology => (
-                  <span key={technology} className="rounded-full border border-terminal-cyan/30 bg-terminal-bg/40 px-3 py-1 text-xs text-terminal-cyan">{technology}</span>
-                ))}
-              </div>
-              <a
-                href="https://github.com/k1kuma"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-terminal-green transition-colors hover:text-terminal-cyan"
-              >
-                <FaGithub className="h-4 w-4" /> {t('featured.wrapped.cta')} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-            <div className="grid w-full grid-cols-3 gap-3 lg:max-w-md">
-              {wrappedStats.map(stat => (
-                <div key={stat.id} className="rounded-lg border border-terminal-green/25 bg-terminal-bg/70 p-4 text-center">
-                  <p className="text-2xl font-bold text-terminal-yellow sm:text-3xl">{stat.value}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-terminal-text/65">{t(`featured.wrapped.stats.${stat.id}`)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="mt-6 rounded-lg border border-terminal-cyan/25 bg-terminal-bg/60 px-5 py-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-terminal-cyan">{t('featured.wrapped.privateLabel')}</p>
-            <p className="mt-2 text-2xl font-bold text-terminal-yellow">{restrictedContributions} <span className="text-sm font-normal text-terminal-text/75">{t('featured.wrapped.privateContributions')}</span></p>
-          </div>
-          <p className="mt-7 text-xs text-terminal-text/45">{t('featured.wrapped.note')}</p>
-        </section>
-      ) : (
-        <section className="mt-20 rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">// {t('featured.work.kicker')}</p>
-          <h2 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-terminal-text/75">{t('featured.work.description')}</p>
-          <Link href="/portfolio" className="mt-6 inline-flex rounded border border-terminal-green/60 bg-terminal-green/10 px-5 py-3 text-sm font-semibold text-terminal-green transition-colors hover:bg-terminal-green/20">
-            {t('featured.work.cta')} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-      )}
+
 
     </div>
   )
