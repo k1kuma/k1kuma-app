@@ -299,7 +299,7 @@ export default function ChatInterface() {
                 }`}
               >
                 {(message.kind === 'greeting' || (message.kind === 'conversation' && message.role === 'assistant')) && (
-                  <span className="text-terminal-cyan text-xs font-semibold">✳ &nbsp; k1kuma</span>
+                  <span className="text-terminal-cyan text-xs font-semibold">k1kuma</span>
                 )}
                 {message.kind === 'error' && (
                   <span className="text-red-400 text-xs font-bold">{t('error')}</span>

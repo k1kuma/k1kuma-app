@@ -24,7 +24,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
       <section className="mx-auto max-w-4xl pb-20">
         <div className="mx-auto mb-8 max-w-2xl text-center">
-          <p className="mb-4 text-sm font-medium text-terminal-cyan">✳ &nbsp; k1kuma</p>
+          <p className="mb-4 text-sm font-medium text-terminal-cyan">k1kuma</p>
           <h1 className="text-3xl font-semibold tracking-tight text-terminal-text sm:text-5xl">{t('chat.title')}</h1>
           <p className="mt-4 text-base leading-relaxed text-terminal-text/65">{t('chat.description')}</p>
         </div>
