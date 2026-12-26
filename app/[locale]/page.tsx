@@ -26,7 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section className="overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h2>
+              <h1 className="text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h1>
               <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {wrappedTechnologies.map(technology => (
@@ -60,7 +60,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       ) : (
         <section className="rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-terminal-cyan">{t('featured.work.kicker')}</p>
-          <h2 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h2>
+          <h1 className="mt-2 text-3xl font-bold text-terminal-green">{t('featured.work.title')}</h1>
           <p className="mt-4 max-w-2xl leading-relaxed text-terminal-text/75">{t('featured.work.description')}</p>
           <Link href="/portfolio" className="mt-6 inline-flex rounded border border-terminal-green/60 bg-terminal-green/10 px-5 py-3 text-sm font-semibold text-terminal-green transition-colors hover:bg-terminal-green/20">
             {t('featured.work.cta')} <span aria-hidden="true">→</span>
@@ -68,12 +68,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
-      <section className="mx-auto max-w-4xl py-20">
-        <div className="mx-auto mb-8 max-w-2xl text-center">
-          <p className="mb-4 text-sm font-medium text-terminal-cyan">k1kuma</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-terminal-text sm:text-5xl">{t('chat.title')}</h1>
-          <p className="mt-4 text-base leading-relaxed text-terminal-text/65">{t('chat.description')}</p>
-        </div>
+      <section aria-label={t('chat.title')} className="mx-auto max-w-4xl py-20">
         <ChatInterface />
       </section>
       <section className="grid items-center gap-12 border-t border-terminal-green/15 pt-20 lg:grid-cols-[1.2fr_0.8fr]">

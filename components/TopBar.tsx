@@ -33,7 +33,7 @@ export default function TopBar() {
                 alt={t('logo')}
                 fill
                 sizes="32px"
-                className="object-contain"
+                className="object-contain mix-blend-screen"
                 priority
                 unoptimized
               />
