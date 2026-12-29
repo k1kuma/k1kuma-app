@@ -70,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       )}
 
-      <section aria-label={t('chat.title')} className="mx-auto max-w-4xl py-20">
+      <section aria-label={t('chat.title')} className="py-20">
         <ChatInterface />
       </section>
       <section className="grid items-center gap-12 border-t border-terminal-green/15 pt-20 lg:grid-cols-[1.2fr_0.8fr]">
