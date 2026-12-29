@@ -10,7 +10,7 @@ export default function FeaturedBackground() {
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+    const media = window.matchMedia('(prefers-reduced-motion: no-preference)')
     const update = () => setShowVideo(media.matches)
     update()
     media.addEventListener('change', update)
@@ -18,6 +18,10 @@ export default function FeaturedBackground() {
   }, [])
 
   function toggleVideo() {
+    if (!showVideo) {
+      setShowVideo(true)
+      return
+    }
     const video = videoRef.current
     if (!video) return
     if (video.paused) void video.play().catch(() => setPlaying(false))
@@ -41,11 +45,9 @@ export default function FeaturedBackground() {
         )}
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-[#171614]/80" />
-      {showVideo && (
-        <button type="button" onClick={toggleVideo} className="absolute bottom-4 right-4 z-10 rounded-full border border-white/25 bg-black/70 px-3 py-2 text-xs text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          {playing ? t('pauseVideo') : t('playVideo')}
-        </button>
-      )}
+      <button type="button" onClick={toggleVideo} className="absolute bottom-4 right-4 z-10 rounded-full border border-white/25 bg-black/70 px-3 py-2 text-xs text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        {playing ? t('pauseVideo') : t('playVideo')}
+      </button>
     </>
   )
 }
