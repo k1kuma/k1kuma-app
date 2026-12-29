@@ -1,26 +1,46 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function FeaturedBackground() {
-  const [showVideo, setShowVideo] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [inView, setInView] = useState(false)
+  const [activated, setActivated] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: no-preference)')
-    const update = () => setShowVideo(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
+    const element = containerRef.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting)
+      if (entry.isIntersecting) setActivated(true)
+    }, { threshold: 0.01 })
+    observer.observe(element)
+    return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const update = () => {
+      if (inView && !document.hidden) void video.play().catch(() => {})
+      else video.pause()
+    }
+    update()
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [activated, failed, inView])
 
   return (
     <>
-      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/toronto-skyline.jpg')" }}>
-        {showVideo && (
+      <div ref={containerRef} aria-hidden="true" className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/toronto-skyline.jpg')" }}>
+        {activated && !failed && (
           <video
+            ref={videoRef}
             className="h-full w-full object-cover"
-            autoPlay muted loop playsInline preload="metadata"
-            onError={() => setShowVideo(false)}
+            muted loop playsInline preload="metadata"
+            onError={() => setFailed(true)}
           >
             <source src="/toronto-skyline.m4v" type="video/mp4" />
           </video>
