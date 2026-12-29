@@ -1,4 +1,5 @@
 import ChatInterface from '@/components/ChatInterface'
+import FeaturedBackground from '@/components/FeaturedBackground'
 import { pageMetadata } from '@/i18n/metadata'
 import { setRequestLocale } from 'next-intl/server'
 import { isLocale } from '@/i18n/locales'
@@ -23,8 +24,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-16">
       {showWrapped ? (
-        <section className="overflow-hidden rounded-xl border border-terminal-cyan/35 bg-gradient-to-br from-terminal-cyan/10 via-terminal-bg/70 to-terminal-green/10 p-6 sm:p-9">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <section className="relative isolate overflow-hidden rounded-xl border border-terminal-cyan/35 bg-terminal-bg p-6 pb-16 sm:p-9 sm:pb-16">
+          <FeaturedBackground />
+          <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="text-3xl font-bold text-terminal-green sm:text-4xl">{t('featured.wrapped.title')}</h1>
               <p className="mt-4 leading-relaxed text-terminal-text/80">{t('featured.wrapped.description')}</p>
@@ -51,11 +53,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               ))}
             </div>
           </div>
-          <div className="mt-6 rounded-lg border border-terminal-cyan/25 bg-terminal-bg/60 px-5 py-4">
+          <div className="relative mt-6 rounded-lg border border-terminal-cyan/25 bg-terminal-bg/80 px-5 py-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-terminal-cyan">{t('featured.wrapped.privateLabel')}</p>
             <p className="mt-2 text-2xl font-bold text-terminal-yellow">{restrictedContributions} <span className="text-sm font-normal text-terminal-text/75">{t('featured.wrapped.privateContributions')}</span></p>
           </div>
-          <p className="mt-7 text-xs text-terminal-text/45">{t('featured.wrapped.note')}</p>
+          <p className="relative mt-7 text-xs text-terminal-text/75">{t('featured.wrapped.note')}</p>
         </section>
       ) : (
         <section className="rounded-xl border border-terminal-green/30 bg-terminal-bg/50 p-7 sm:p-10">
