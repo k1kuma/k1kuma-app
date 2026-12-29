@@ -42,7 +42,7 @@ export default function FeaturedBackground() {
             muted loop playsInline preload="metadata"
             onError={() => setFailed(true)}
           >
-            <source src="/toronto-skyline.m4v" type="video/mp4" />
+            <source src="/toronto-skyline.m4v?v=2" type="video/mp4" />
           </video>
         )}
       </div>
