@@ -65,7 +65,7 @@
       "description": "Use the assistant to explore my experience, technologies, projects, and professional background."
     },
     "featured": {
-      "wrapped": { "pauseVideo": "Pause background video", "playVideo": "Play background video",
+      "wrapped": {
         "kicker": "Seasonal feature",
         "title": "2026 year in review",
         "description": "A year of public builds, experiments, and steady progress—from data-rich side projects to the tools behind this site.",
